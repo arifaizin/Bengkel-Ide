@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#FFFFFF, #0A0D2E);
+  --card: light-dark(#FFFFFF, #12174A);
+  --field: light-dark(#F4F5FF, #0E1340);
+  --ink: light-dark(#0E1240, #F2F3FF);
+  --ink2: light-dark(#454B78, #C0C4E8);
+  --ink3: light-dark(#686D94, #9499C8);
+  --line: light-dark(rgba(14, 18, 64, 0.12), rgba(255, 255, 255, 0.12));
+  --line2: light-dark(rgba(14, 18, 64, 0.22), rgba(255, 255, 255, 0.22));
+  --band: light-dark(#1E2BD6, #161D8C);
+  --cobalt: #1E2BD6;
+  --cobalt-t: light-dark(#1E2BD6, #9AA2FF);
+  --lemon: #FFE24A;
+  --coral: #FF6A4D;
+  --ok: light-dark(#0B7A45, #4ADE8F);
+  --danger: light-dark(#C8281B, #FF8A7B);
+  --warnbg: light-dark(#FFF1EE, #3A1712);
+  --shadow: light-dark(#0E1240, #000000);
+  --ringband: light-dark(#EEF0FF, #1A2163);
+  --bub-bg: light-dark(#DCF7C9, #1E4A2E);
+  --person2-bg: light-dark(#F1F2FF, #161C5A);
+  --person3-bg: light-dark(#EEFBF3, #0F2A1E);
+  --display: "Unbounded", "Plus Jakarta Sans", system-ui, sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--cobalt-t);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--display);
+}
+
+.btn-go {
+  background: var(--lemon);
+  color: #0E1240;
+  border: 2px solid #0E1240;
+  box-shadow: 3px 3px 0 var(--shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn-go:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+
+.btn-go:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow);
+}
+
+.idea-best {
+  border: 2.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--lemon);
+}
+
+.select-chevron {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236E7399' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.3s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

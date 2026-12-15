@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bengkel Ide · Krearive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* VOICE: kakak mentor di bengkel, semangat dan lugas, tanpa janji muluk
+   IDEA: papan kerja bengkel: kartu alat, label harga, lingkar pengaruh, jam uji
+   PICTURE: Lingkar Pengaruh, tiga cincin yang terisi titik dari angka jangkauanmu
+   COLOUR and TYPE: kobalt #1E2BD6 dominan, kuning stabilo #FFE24A, koral #FF6A4D; Unbounded + Plus Jakarta Sans
+   LAYOUT: pita kobalt berisi jalur 5 langkah, form satu kolom + panel cincin di kanan, menumpuk di HP */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0A0D2E);--card:light-dark(#FFFFFF,#12174A);--field:light-dark(#F4F5FF,#0E1340);
+--ink:light-dark(#0E1240,#F2F3FF);--ink2:light-dark(#454B78,#C0C4E8);--ink3:light-dark(#686D94,#9499C8);
+--line:light-dark(rgba(14,18,64,.12),rgba(255,255,255,.12));--line2:light-dark(rgba(14,18,64,.22),rgba(255,255,255,.22));
+--band:light-dark(#1E2BD6,#161D8C);--cobalt:#1E2BD6;--cobalt-t:light-dark(#1E2BD6,#9AA2FF);
+--lemon:#FFE24A;--coral:#FF6A4D;--ok:light-dark(#0B7A45,#4ADE8F);--danger:light-dark(#C8281B,#FF8A7B);
+--warnbg:light-dark(#FFF1EE,#3A1712);--shadow:light-dark(#0E1240,#000000);--ringband:light-dark(#EEF0FF,#1A2163);
+--display:"Unbounded","Plus Jakarta Sans",system-ui,sans-serif;--body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt-t);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.06}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15}
+.h2s{font-size:20px;line-height:1.2}
+h3{font-size:18px;line-height:1.3;margin:0;font-weight:800}
+p{margin:0}
+
+/* header */
+.top{background:var(--band);color:#fff;position:sticky;top:0;z-index:30}
+.top-in{display:flex;align-items:center;gap:12px 20px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font:700 17px/1.1 var(--display)}
+.brand small{display:block;font-size:13px;font-weight:600;opacity:.82}
+.track{display:flex;gap:2px;flex:1;justify-content:center;flex-wrap:wrap}
+.track button{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;opacity:.75;padding:6px 12px 6px 6px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14.5px;min-height:44px;white-space:nowrap}
+.track button i{font-style:normal;width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:13px;flex:none}
+.track button:hover{opacity:1}
+.track button[aria-current=step]{opacity:1;background:rgba(255,255,255,.14)}
+.track button[aria-current=step] i{background:var(--lemon);border-color:var(--lemon);color:#0E1240}
+.track button.done:not([aria-current]) i{background:#fff;border-color:#fff;color:#1E2BD6}
+.hbtn{background:none;border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+.hbtn:hover{background:rgba(255,255,255,.12)}
+.top :focus-visible{outline-color:var(--lemon)}
+
+/* layout */
+main{padding-block:clamp(24px,4vw,44px) 56px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.kick{font-size:14px;font-weight:700;color:var(--cobalt-t);margin:0 0 8px}
+.lede{color:var(--ink2);font-size:17px;max-width:62ch;margin-top:12px}
+.blk{background:var(--card);border:1.5px solid var(--line2);border-radius:20px;padding:clamp(16px,2.4vw,24px);display:grid;gap:16px;margin-top:18px;align-content:start}
+.blk-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.blk-h .n{font:700 13px/1 var(--display);color:#0E1240;background:var(--lemon);border-radius:8px;padding:6px 9px;white-space:nowrap}
+.blk-h p{flex-basis:100%;color:var(--ink3);font-size:14.5px}
+.blk-h .ik{font-size:12.5px;font-weight:800;color:var(--cobalt-t);border:1.5px solid currentColor;border-radius:999px;padding:2px 9px}
+.fld{display:grid;gap:6px;align-content:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+label,.lbl{font-weight:700;font-size:15px}
+.req{color:var(--danger)}
+.hint{font-size:13.5px;color:var(--ink3)}
+.goal{font-size:15px;color:var(--ink2)}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:46px;background:var(--field);border:1.5px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:16px;outline:0;transition:border-color .15s,box-shadow .15s}
+input[type=number]{font-variant-numeric:tabular-nums}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236E7399' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+input::placeholder,textarea::placeholder{color:var(--ink3);opacity:.85}
+input:focus,select:focus,textarea:focus{border-color:var(--cobalt-t);box-shadow:0 0 0 3px light-dark(rgba(30,43,214,.16),rgba(154,162,255,.25))}
+.err{border-color:var(--danger)!important;box-shadow:0 0 0 3px light-dark(rgba(200,40,27,.14),rgba(255,138,123,.2))!important}
+.numlbl{font-size:13.5px;font-weight:700;color:var(--ink2)}
+
+/* chips & buttons */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line2);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.chip:hover{border-color:var(--ink3)}
+.chip[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line2);background:var(--card);font-weight:700;font-size:15px;cursor:pointer;color:var(--ink);text-align:center;text-decoration:none}
+.btn:hover:not(:disabled){border-color:var(--ink3)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-go{background:var(--lemon);color:#0E1240;border:2px solid #0E1240;box-shadow:3px 3px 0 var(--shadow)}
+.btn-go:hover:not(:disabled){border-color:#0E1240;filter:brightness(1.03)}
+.btn-go:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.btn-blue{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.btn-blue:hover:not(:disabled){border-color:var(--cobalt);filter:brightness(1.1)}
+.btn-q{background:none;border-color:transparent;color:var(--ink2)}
+.btn-danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn-sm{min-height:40px;padding:7px 13px;font-size:14px;border-radius:10px}
+.foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.sp{flex:1}
+
+/* side: lingkar pengaruh */
+.side{position:sticky;top:96px;background:var(--card);border:1.5px solid var(--line2);border-radius:22px;padding:20px;display:grid;gap:14px}
+.side .hint{font-size:14px}
+.rings{width:100%;max-width:290px;aspect-ratio:1;margin:0 auto;display:block}
+.rings .band{fill:none;stroke:var(--ringband);stroke-width:30}
+.rings .d1{fill:var(--coral)}.rings .d2{fill:var(--cobalt-t)}.rings .d3{fill:var(--lemon);stroke:var(--ink);stroke-width:1.2}
+.rings .core{fill:var(--cobalt)}.rings .core-t{fill:#fff;font:700 15px var(--display)}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.legend li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px}
+.legend i,.ringdot{display:inline-block;width:14px;height:14px;border-radius:50%}
+.legend b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.r-kontak{background:var(--coral)}.r-komunitas{background:var(--cobalt-t)}.r-follower{background:var(--lemon);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.insight{font-size:14px;background:var(--field);border-radius:12px;padding:10px 12px}
+.ready{display:grid;gap:6px;border-top:1.5px dashed var(--line2);padding-top:12px}
+.ready b{font-size:13.5px;color:var(--ink2)}
+.ready span{font-size:14px;color:var(--ink3);display:flex;gap:8px;align-items:center}
+.ready span::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--line2);flex:none}
+.ready span.ok{color:var(--ink)}.ready span.ok::before{background:var(--ok);border-color:var(--ok)}
+
+/* ideas */
+.panel{background:var(--card);border:1.5px solid var(--line2);border-radius:16px;padding:14px 16px;margin-top:18px}
+.notice{background:var(--warnbg);border-color:transparent;display:grid;gap:10px}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.prog>div:nth-child(2){flex:1;min-width:200px}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--cobalt-t);animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+.pbar i{display:block;height:100%;width:0;background:var(--cobalt-t);transition:width .4s}
+.pick{background:var(--lemon);color:#0E1240;border-radius:22px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 24px;align-items:center;margin-top:22px}
+.pick .big{font:700 clamp(44px,6vw,68px)/1 var(--display);letter-spacing:-.04em}
+.pick .pk{font-size:14px;font-weight:800;margin-bottom:4px}
+.pick h2{margin-bottom:6px}
+.pick .ladder{margin-top:8px;font-size:15px}
+.pick .btn-blue{border-color:#0E1240;box-shadow:3px 3px 0 #0E1240}
+.tools3{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 14px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--field);border-radius:12px;padding:4px}
+.seg button{border:0;background:none;border-radius:9px;padding:8px 12px;font-weight:700;font-size:14px;color:var(--ink2);cursor:pointer;min-height:40px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1.5px var(--line2)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.idea{background:var(--card);border:1.5px solid var(--line2);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;animation:rise .35s ease both}
+.idea.best{border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--lemon)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.idea-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{font:700 20px/1 var(--display);color:var(--ink3)}
+.tag{font-size:12.5px;font-weight:800;padding:4px 9px;border-radius:7px;white-space:nowrap}
+.t-jasa{background:var(--coral);color:#0E1240}.t-produk{background:var(--cobalt);color:#fff}.t-aplikasi{background:var(--lemon);color:#0E1240}.t-best{background:var(--ink);color:var(--bg)}
+.tot{margin-left:auto;font:700 21px/1 var(--display);white-space:nowrap}.tot small{font:700 12px var(--body);color:var(--ink3)}
+.pitch{color:var(--ink2)}
+.facts{display:grid;gap:5px;font-size:14.5px;margin:0}
+.facts div{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:8px}
+.facts dt{color:var(--ink3);font-weight:700}.facts dd{margin:0}
+.facts .ringdot{width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.meters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 10px}
+.m span{display:block;font-size:12px;color:var(--ink3);font-weight:700}
+.pips{display:flex;gap:2px;margin-top:4px}.pips i{flex:1;height:6px;border-radius:2px;background:var(--line2)}.pips i.on{background:var(--cobalt-t)}
+details.more{border-top:1.5px dashed var(--line2);padding-top:8px}
+details.more summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ink2);padding:4px 0}
+details.more .facts{margin-top:8px}
+details.more .facts div{grid-template-columns:minmax(0,1fr)}
+.idea .go{margin-top:auto}
+.empty{background:var(--card);border:2px dashed var(--line2);border-radius:20px;padding:32px 22px;text-align:center;display:grid;gap:10px;justify-items:center;margin-top:20px}
+
+/* angka (model bisnis 1 menit) */
+.angka{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.angka .blk{margin-top:0}
+.trows{display:grid}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px);gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--line)}
+.trow:last-child{border-bottom:0}
+.trow>span{font-weight:600;font-size:15px}
+.trow small{display:block;color:var(--ink3);font-weight:500;font-size:13px}
+.trow.res{border-top:2px solid var(--ink);border-bottom:0;margin-top:2px}
+.trow.res b{font:700 clamp(17px,2vw,20px)/1.2 var(--display);text-align:right;white-space:nowrap}
+.trow .val{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.money{display:flex;align-items:center;background:var(--field);border:1.5px solid var(--line2);border-radius:12px;padding-left:12px}
+.money span{font-weight:700;color:var(--ink3);font-size:15px;white-space:nowrap}
+.money input{border:0!important;background:none!important;box-shadow:none!important;padding-left:6px;text-align:right;min-height:44px}
+.money:focus-within{border-color:var(--cobalt-t);box-shadow:0 0 0 3px light-dark(rgba(30,43,214,.16),rgba(154,162,255,.25))}
+.big3{background:var(--band);color:#fff;border-color:transparent}
+.big3 .blk-h p,.big3 .hint{color:rgba(255,255,255,.82)}
+.big3 .num{font:700 clamp(52px,8vw,80px)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.big3 .unit{font-size:17px;font-weight:700}
+.big3 .wk{display:inline-block;background:var(--lemon);color:#0E1240;font-weight:800;border-radius:10px;padding:6px 12px;font-size:15px}
+.formula{font-size:14.5px;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 12px}
+.near{font-size:14px;background:var(--field);border-radius:12px;padding:10px 12px}
+.verdict{border-radius:20px;padding:clamp(16px,2.4vw,22px);margin-top:18px;display:grid;gap:12px}
+.v-ok{background:var(--lemon);color:#0E1240}.v-mid{background:var(--field)}.v-warn{background:var(--warnbg)}
+.verdict .vt{font:700 clamp(19px,2.4vw,24px)/1.25 var(--display)}
+.levers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.levers div{background:var(--card);color:var(--ink);border:1.5px solid var(--line2);border-radius:14px;padding:12px 14px;font-size:14.5px;display:grid;gap:4px;align-content:start}
+
+/* kit */
+.kit-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:12px}
+.ktab{flex:none;max-width:260px;text-align:left;border:1.5px solid var(--line2);background:var(--card);border-radius:12px;padding:8px 12px;cursor:pointer;font-size:14px;color:var(--ink)}
+.ktab[aria-current=true]{border-color:var(--ink);box-shadow:3px 3px 0 var(--lemon)}
+.ktab b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ktab span{font-size:12.5px;color:var(--ink3)}
+.kit-head{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:stretch}
+.rule{background:var(--field);border-radius:12px;padding:11px 14px;margin-top:16px;font-size:15px}
+.numchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.numchips span{background:var(--field);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.clock{background:var(--band);color:#fff;border-radius:22px;padding:20px;display:grid;gap:8px;align-content:start}
+.clock .cl{font-size:14px;font-weight:700;opacity:.88}
+.clock .t{font:700 clamp(34px,5vw,44px)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.clock .pbar{background:rgba(255,255,255,.2);margin:4px 0 2px}.clock .pbar i{background:var(--lemon)}
+.clock .cn{font-size:13.5px;opacity:.9;min-height:1.5em;margin-bottom:6px}
+.paid{display:flex;gap:8px;align-items:center}
+.paid i{width:40px;height:40px;border-radius:11px;border:2px solid rgba(255,255,255,.6);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px}
+.paid i.on{background:var(--lemon);border-color:var(--lemon);color:#0E1240}
+.paid .pass{background:var(--lemon);color:#0E1240;border-radius:999px;padding:5px 11px;font-weight:800;font-size:13.5px}
+.headline{font:700 clamp(21px,2.8vw,28px)/1.25 var(--display);letter-spacing:-.015em;background:var(--lemon);color:#0E1240;border-radius:16px;padding:18px 20px}
+.gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;list-style:none;margin:0;padding:0}
+.gaps li{background:var(--field);border-radius:14px;padding:12px 14px;font-size:14.5px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.gaps li b{font:700 14px/1.4 var(--display);color:var(--cobalt-t)}
+.pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.pkg{border:1.5px solid var(--line2);border-radius:16px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.pkg .pr{font:700 21px/1.15 var(--display)}
+.pkg ul,.pts{margin:4px 0 0;padding-left:18px;font-size:14.5px;display:grid;gap:3px}
+.steps-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;font-weight:500}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--cobalt);flex:none}
+.check:has(input:checked){background:var(--field)}.check:has(input:checked) span{text-decoration:line-through;color:var(--ink3)}
+.code{background:var(--field);border:1.5px dashed var(--line2);border-radius:14px;padding:14px 16px;white-space:pre-wrap;font-size:14.5px}
+.people{display:grid;gap:8px}
+.person{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 150px;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.person .who{font-size:14.5px;font-weight:700;display:grid;grid-template-columns:14px minmax(0,1fr);gap:3px 10px;align-items:start}
+.person .who .ringdot{margin-top:4px}
+.person .who small{grid-column:2;display:block;color:var(--ink3);font-size:13px;font-weight:500}
+.person input,.person select{min-height:42px}
+.person.s1{border-color:var(--line2)}.person.s2{border-color:var(--cobalt-t);background:light-dark(#F1F2FF,#161C5A)}
+.person.s3{border-color:var(--ok);background:light-dark(#EEFBF3,#0F2A1E)}
+.chat{display:grid;gap:16px}
+.bub-h{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-bottom:6px}
+.bub-h span{font-size:13.5px;color:var(--ink3);flex:1}
+.bub{max-width:600px;background:light-dark(#DCF7C9,#1E4A2E);color:var(--ink);border-radius:16px 16px 16px 4px;padding:12px 14px;white-space:pre-wrap;font-size:15px}
+.qa{display:grid;gap:12px}
+.qa div{border-left:4px solid var(--coral);padding:2px 0 2px 12px}
+.qa b{display:block;margin-bottom:2px}
+.pitchl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pitchl li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:start;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px}
+.pitchl .pn{width:34px;height:34px;border-radius:10px;background:var(--cobalt);color:#fff;display:grid;place-items:center;font:700 14px var(--display)}
+.pitchl b{display:block}
+.pitchl .du{font-size:13px;font-weight:800;color:var(--ink3);white-space:nowrap}
+.research{display:grid;gap:8px;border:1.5px dashed var(--line2);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.after{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.after div{background:var(--field);border-radius:14px;padding:14px 16px;display:grid;gap:4px;align-content:start}
+
+/* modal, toast, footer */
+.modal{position:fixed;inset:0;background:rgba(8,10,40,.5);display:grid;place-items:center;padding:16px;z-index:60}
+.sheet{background:var(--card);border:1.5px solid var(--line2);border-radius:22px;padding:22px;width:min(620px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;gap:14px}
+.sheet textarea{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);background:#0E1240;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;font-size:14.5px;opacity:0;pointer-events:none;transition:all .2s;z-index:80;max-width:calc(100% - 32px);box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot-note{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;color:var(--ink3);font-size:13.5px;padding-block:20px 32px;border-top:1.5px solid var(--line)}
+
+@media(max-width:920px){.grid2{grid-template-columns:minmax(0,1fr)}.side{position:static}.kit-head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.angka{grid-template-columns:minmax(0,1fr)}.levers{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.top{position:static}.track{order:3;flex-basis:100%;justify-content:space-between}.person{grid-template-columns:minmax(0,1fr)}.after{grid-template-columns:minmax(0,1fr)}.pick{grid-template-columns:minmax(0,1fr)}.pitchl li{grid-template-columns:34px minmax(0,1fr)}.pitchl .du{grid-column:2}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.track button:not([aria-current]) span{display:none}.track button{padding:6px}.foot .btn-go,.foot .btn-blue{flex:1 1 100%}.trow{grid-template-columns:minmax(0,1fr) minmax(0,150px)}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#FFE24A"/><path d="M12.5 9.5v21" stroke="#0E1240" stroke-width="5" stroke-linecap="round"/><path d="M27 9.5 17.5 20 27 30.5" fill="none" stroke="#0E1240" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30.5" cy="20" r="3.4" fill="#FF6A4D"/></svg>
+      <div><b>Krearive</b><small>Bengkel Ide</small></div>
+    </div>
+    <nav class="track" aria-label="Langkah">
+      <button type="button" data-go="1"><i>1</i><span>Bekal</span></button>
+      <button type="button" data-go="2"><i>2</i><span>Sekitar</span></button>
+      <button type="button" data-go="3"><i>3</i><span>10 Ide</span></button>
+      <button type="button" data-go="4"><i>4</i><span>Angka</span></button>
+      <button type="button" data-go="5"><i>5</i><span>Uji 48 Jam</span></button>
+    </nav>
+    <button type="button" class="hbtn" id="bkBtn">Cadangan</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid2" id="formArea">
+    <div>
+      <section data-step="1">
+        <p class="kick">Langkah 1 dari 5 · Bekal</p>
+        <h1>Bisnis pertamamu sudah ada di tanganmu.</h1>
+        <p class="lede">Mulai dari yang sudah bisa kamu kerjakan, bukan dari yang sedang tren. Jawab seadanya, tidak perlu sempurna. Bagian bertanda <span class="req">*</span> wajib diisi.</p>
+
+        <div class="blk">
+          <div class="blk-h"><span class="n">1</span><h2 class="h2s">Keahlian</h2><span class="ik">IKIGAI</span><p>Kamu tidak perlu jadi ahli. Cukup satu langkah di depan orang yang kamu bantu. Klik yang cocok atau tulis sendiri.</p></div>
+          <div class="chips" id="skillChips"></div>
+          <div class="fld"><label for="skills">Apa saja yang sudah bisa kamu kerjakan? <span class="req">*</span></label><textarea id="skills" placeholder="Edit video pakai CapCut, servis motor ringan, bikin rumus di Google Sheets"></textarea></div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><span class="n">2</span><h2 class="h2s">Bukti dari orang lain</h2><p>Kalau orang sudah sering minta tolong, artinya keahlianmu sudah dihargai sebelum kamu menjualnya.</p></div>
+          <div class="fld"><label for="help">Biasanya orang minta tolong apa ke kamu?</label><textarea id="help" placeholder="Bikin poster acara, benerin laptop yang lemot, ngajarin matematika adik teman"></textarea></div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><span class="n">3</span><h2 class="h2s">Minat dan alat</h2><span class="ik">IKIGAI</span></div>
+          <div class="fld"><label for="interest">Topik yang bikin kamu betah ngobrol lama</label><input type="text" id="interest" placeholder="Otomotif, kuliner, game, keuangan, olahraga"></div>
+          <div class="two">
+            <div class="fld"><label for="tools">Alat yang bisa kamu pakai</label><input type="text" id="tools" placeholder="HP, laptop, motor, kunci set, printer"></div>
+            <div class="fld"><label for="learning">Lagi belajar apa?</label><input type="text" id="learning" placeholder="Vibe coding, fotografi, desain UI"></div>
+          </div>
+        </div>
+
+        <div class="foot">
+          <button type="button" class="btn btn-sm" id="exBtn">Isi contoh</button>
+          <button type="button" class="btn btn-sm btn-q" id="resetBtn">Kosongkan</button>
+          <span class="sp"></span>
+          <button type="button" class="btn btn-blue" id="next1">Lanjut ke Sekitar →</button>
+        </div>
+      </section>
+
+      <section data-step="2" hidden>
+        <p class="kick">Langkah 2 dari 5 · Sekitar</p>
+        <h1>Siapa yang butuh, dan seberapa dekat mereka?</h1>
+        <p class="lede">Jangan cari produk, cari keresahan. Masalah nyata di sekitarmu ditambah orang yang sudah kenal kamu adalah jalan paling cepat ke pembeli pertama.</p>
+
+        <div class="blk">
+          <div class="blk-h"><span class="n">1</span><h2 class="h2s">Keresahan di sekitarmu</h2><span class="ik">IKIGAI · kebutuhan</span></div>
+          <div class="fld"><label for="annoy">Apa yang bikin kamu jengkel minggu ini?</label><textarea id="annoy" placeholder="Hal kecil juga boleh. Masalah yang kamu alami sendiri sering dialami orang lain."></textarea></div>
+          <div class="fld"><label for="complaints">Keluhan apa yang paling sering kamu dengar dari orang sekitar? <span class="req">*</span></label><textarea id="complaints" placeholder="Tetangga yang jualan kue fotonya gelap; teman susah bagi tugas kelompok; om repot mencatat stok bengkel"></textarea><span class="hint">Tulis 2–5 keluhan. Dari keluarga, teman, tetangga, atau usaha kecil dekat rumah.</span></div>
+          <div class="fld"><label for="notfound">Apa yang pernah kamu atau orang sekitar cari, tapi tidak ketemu atau kemahalan?</label><textarea id="notfound" placeholder="Template laporan kas yang sederhana, jasa servis yang mau datang ke rumah"></textarea></div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><span class="n">2</span><h2 class="h2s">Siapa yang membayar?</h2><span class="ik">IKIGAI · nilai ekonomi</span><p>Yang memakai (user) bisa berbeda dengan yang membayar (customer). Contoh les privat: yang belajar siswanya, yang bayar orang tuanya.</p></div>
+          <div class="fld"><label for="buyer">Siapa yang paling mungkin bayar ke kamu duluan? <span class="req">*</span></label><textarea id="buyer" placeholder="Pemilik warung dekat rumah, panitia acara, orang tua yang anaknya butuh les"></textarea></div>
+          <div class="fld"><label for="buyerWhy">Kenapa mereka mau bayar, bukan mengerjakan sendiri?</label><textarea id="buyerWhy" placeholder="Tidak sempat, tidak bisa, takut hasilnya jelek, butuh cepat"></textarea></div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><span class="n">3</span><h2 class="h2s">Zone of influence</h2><p>Jangan langsung cari pembeli asing. Mulai dari jaringan yang sudah kamu punya. Angka kira-kira sudah cukup.</p></div>
+          <div class="two">
+            <div class="fld"><label for="contacts">Jumlah kontak di HP-mu</label><input type="number" id="contacts" min="0" inputmode="numeric" placeholder="Contoh: 350"><span class="hint">Buka aplikasi Kontak, jumlahnya biasanya tertulis di atas atau bawah daftar.</span></div>
+            <div class="fld"><label for="waGroups">Grup WhatsApp yang aktif kamu ikuti</label><input type="number" id="waGroups" min="0" inputmode="numeric" placeholder="Contoh: 8"><span class="hint">Hitung grup yang masih ramai, bukan semua grup.</span></div>
+          </div>
+          <div class="fld"><span class="lbl">Follower media sosial</span>
+            <div class="four">
+              <div class="fld"><label class="numlbl" for="fIg">Instagram</label><input type="number" id="fIg" min="0" inputmode="numeric" placeholder="0"></div>
+              <div class="fld"><label class="numlbl" for="fTt">TikTok</label><input type="number" id="fTt" min="0" inputmode="numeric" placeholder="0"></div>
+              <div class="fld"><label class="numlbl" for="fYt">YouTube</label><input type="number" id="fYt" min="0" inputmode="numeric" placeholder="0"></div>
+              <div class="fld"><label class="numlbl" for="fOther">Lainnya</label><input type="number" id="fOther" min="0" inputmode="numeric" placeholder="0"></div>
+            </div>
+          </div>
+          <div class="fld"><span class="lbl" id="circleLbl">Lingkaran yang kamu ikuti</span><div class="chips" id="circleChips" role="group" aria-labelledby="circleLbl"></div></div>
+          <div class="fld"><label for="circleNote">Siapa 3 kelompok orang yang paling mudah kamu hubungi dan paling ingin kamu bantu?</label><textarea id="circleNote" placeholder="Grup RT 80 orang, banyak yang jualan dari rumah; klub futsal 20 orang; ibu punya katering dengan 50-an pelanggan tetap"></textarea></div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><span class="n">4</span><h2 class="h2s">Batasanmu</h2><p>Target uang dihitung di langkah Angka, setelah kamu memilih ide.</p></div>
+          <div class="two">
+            <div class="fld"><label for="budget">Modal yang siap kamu keluarkan</label><select id="budget"><option>Rp0, pakai yang sudah ada</option><option>Sampai Rp100 ribu</option><option>Rp100–500 ribu</option><option>Lebih dari Rp500 ribu</option></select></div>
+            <div class="fld"><label for="hours">Waktu per minggu</label><select id="hours"><option>Kurang dari 3 jam</option><option selected>3–7 jam</option><option>7–14 jam</option><option>Lebih dari 14 jam</option></select></div>
+          </div>
+          <div class="fld"><label for="mix">Jenis ide yang kamu mau</label><select id="mix"><option value="campur">Campur: jasa, produk digital, aplikasi</option><option value="jasa">Lebih banyak jasa</option><option value="produk">Lebih banyak produk digital</option><option value="aplikasi">Lebih banyak aplikasi</option></select></div>
+        </div>
+
+        <div class="foot">
+          <button type="button" class="btn" id="back2">← Bekal</button>
+          <span class="sp"></span>
+          <button type="button" class="btn btn-go" id="gen2">Cari 10 ide</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side" aria-labelledby="ringTitle">
+      <div><h2 class="h2s" id="ringTitle">Zone of influence-mu</h2><p class="hint" style="margin-top:4px">Makin dekat ke tengah, makin mudah mereka percaya dan membayar.</p></div>
+      <svg class="rings" id="rings" viewBox="0 0 320 320" role="img" aria-label="Zone of influence"></svg>
+      <ul class="legend">
+        <li><i class="r-kontak"></i><span>Lingkar 1 · kenal langsung</span><b id="lgC">0 kontak</b></li>
+        <li><i class="r-komunitas"></i><span>Lingkar 2 · komunitas</span><b id="lgG">0 grup</b></li>
+        <li><i class="r-follower"></i><span>Lingkar 3 · follower</span><b id="lgF">0</b></li>
+      </ul>
+      <p class="insight" id="insight"></p>
+      <div class="ready" aria-label="Kesiapan">
+        <b>Bahan untuk AI</b>
+        <span id="rdSkill">Keahlian</span><span id="rdLove">Minat</span><span id="rdProb">Kebutuhan (keresahan)</span><span id="rdBuyer">Nilai ekonomi (siapa membayar)</span><span id="rdReach">Zone of influence</span>
+      </div>
+      <button type="button" class="btn btn-go" id="genSide">Cari 10 ide</button>
+      <p class="hint">Didukung Gemini AI. Ide pertama biasanya muncul dalam 10–30 detik.</p>
+    </aside>
+  </div>
+
+  <section data-step="3" hidden>
+    <p class="kick">Langkah 3 dari 5 · 10 Ide</p>
+    <h1 id="s3Title">10 ide yang bisa kamu uji</h1>
+    <p class="lede" id="s3Sub"></p>
+    <div class="panel" id="prog3" hidden>
+      <div class="prog"><div class="spin"></div><div><b id="prog3T">Membaca bekal dan lingkaranmu…</b><div class="hint" id="prog3S"></div></div><button type="button" class="btn btn-sm btn-danger" id="stop3">Stop</button></div>
+      <div class="pbar"><i id="bar3"></i></div>
+    </div>
+    <div class="panel notice" id="note3" hidden></div>
+    <div class="pick" id="pick" hidden></div>
+    <div class="tools3" id="tools3" hidden>
+      <div class="seg" id="seg" role="group" aria-label="Jenis ide"></div>
+      <span class="sp"></span>
+      <div class="seg" id="sortSeg" role="group" aria-label="Urutkan"><button type="button" data-sort="score" aria-pressed="true">Skor tertinggi</button><button type="button" data-sort="no" aria-pressed="false">Urutan AI</button></div>
+    </div>
+    <div class="ideas" id="ideas"></div>
+    <div class="empty" id="empty3" hidden><h2 class="h2s">Belum ada ide</h2><p class="goal">Isi bekal dan keadaan sekitarmu, lalu klik Cari 10 ide.</p><button type="button" class="btn btn-go" data-goto="1">Mulai isi bekal</button></div>
+  </section>
+
+  <section data-step="4" hidden>
+    <p class="kick">Langkah 4 dari 5 · Angka</p>
+    <h1>Model bisnis 1 menit</h1>
+    <p class="lede">Sebelum menawarkan, cek dulu hitungannya. Cukup tiga tabel, bukan business plan 30 halaman. Angkanya boleh kamu perbarui lagi setelah tahu harga yang benar-benar laku.</p>
+    <div id="angkaView"></div>
+  </section>
+
+  <section data-step="5" hidden>
+    <div class="kit-tabs" id="kitTabs" role="tablist" aria-label="Kit uji"></div>
+    <div id="kitView"></div>
+  </section>
+
+</main>
+
+<footer class="wrap foot-note"><span>Krearive · Bengkel Ide</span><span>Uang pertama dari orang sungguhan lebih jujur daripada seribu like.</span></footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr=x=>Array.isArray(x)?x:(x==null||x===''?[]:[x]);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const num=v=>{const n=parseInt(String(v??'').replace(/[^\d]/g,''),10);return isNaN(n)?0:n};
+const fmt=n=>Number(n||0).toLocaleString('id-ID');
+const rp=n=>'Rp'+fmt(n);
+const pad=n=>String(n).padStart(2,'0');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const nowStr=()=>new Date().toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const slug=s=>String(s||'kit').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'kit';
+const li=xs=>arr(xs).map(x=>`<li>${esc(x)}</li>`).join('');
+
+const KEY='krearive-bengkel-ide-v1';
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v));return true}catch{return false}}};
+const blank=()=>({form:{circles:[]},ideas:[],pick:null,stamp:'',sel:null,calc:{},freedom:{},kits:[],active:null});
+function normalize(x){
+  const s=Object.assign(blank(),x&&typeof x==='object'?x:{});
+  if(!s.form||typeof s.form!=='object')s.form={};
+  if(!Array.isArray(s.form.circles))s.form.circles=[];
+  if(!s.calc||typeof s.calc!=='object')s.calc={};
+  if(!s.freedom||typeof s.freedom!=='object')s.freedom={};
+  delete s.freedom.tabungan;
+  s.ideas=arr(s.ideas).filter(i=>i&&i.name);
+  s.kits=arr(s.kits).filter(k=>k&&k.id&&k.idea&&k.status!=='running');
+  return s;
+}
+let S=normalize(store.get());
+let step=1,busy=false,ctl=null,filter='all',sort='score';
+let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>store.set(S),250)};
+
+const TYPE={jasa:'Jasa',produk:'Produk digital',aplikasi:'Aplikasi'};
+const RING={kontak:'Kenal langsung',komunitas:'Komunitas & grup',follower:'Follower'};
+const SC=[['mendesak','Urgen'],['cocok','Cocok'],['dekat','Dekat'],['hemat','Hemat'],['cepat','Cepat']];
+const STATUS=['Belum','Dikirim','Booking','Dibayar ✓'];
+const MIX={campur:'4 jasa, 3 produk, 3 aplikasi',jasa:'5 jasa, 3 produk, 2 aplikasi',produk:'3 jasa, 5 produk, 2 aplikasi',aplikasi:'3 jasa, 2 produk, 5 aplikasi'};
+const SKILLS=['Desain grafis','Edit video','Foto produk','Bikin konten','Admin medsos','Ngoding web','Bikin aplikasi','Excel / Sheets','Servis HP & laptop','Instal software','Servis motor','Kelistrikan','Las','Gambar teknik / CAD','Masak & kue','Bahasa Inggris','Mengajar / les','Akuntansi dasar','Jualan online','Musik'];
+const CIRCLES=['Keluarga besar','Teman sekelas / angkatan','Organisasi & kepanitiaan','Ekskul & komunitas hobi','Tetangga & RT','Tempat ibadah','Tempat PKL / magang / kerja','Klub olahraga','Komunitas game','Alumni','Usaha keluarga & pelanggannya','Grup jual-beli lokal'];
+const FIELDS=['skills','help','tools','learning','interest','annoy','complaints','notfound','buyer','buyerWhy','contacts','waGroups','fIg','fTt','fYt','fOther','circleNote','budget','hours','mix'];
+const REQ={skills:1,complaints:2,buyer:2};
+const FREE=[['jajan','Uang jajan',''],['kuota','Kuota internet',''],['transport','Transport','']];
+const CH=[['presell','Pesan pra-jual','Personal, ada harga, kuota jujur, link Figma Make, diakhiri “Mau?”'],['referral','Minta rekomendasi','Kirim setelah dia membalas, apa pun jawabannya.'],['followup','Sapa lagi','24 jam kemudian kalau belum dibalas.'],['listen','Dengarkan dulu',''],['offer','Tawarkan',''],['close','Ajak bayar','']];
+
+const EX=[
+  {label:'Desain & konten',skills:'Desain grafis, Edit video, Foto produk, Canva, CapCut',help:'Bikin poster acara, edit video tugas, desain undangan ulang tahun adik',tools:'HP dengan kamera lumayan, laptop pinjaman, ring light kecil',learning:'Motion graphic dan copywriting',interest:'Konten TikTok, kuliner, desain',annoy:'Dimintai desain gratis terus oleh banyak orang',complaints:'Ibu-ibu yang jualan kue di grup RT fotonya gelap dan tidak menarik; warung bakso dekat rumah tidak punya daftar menu yang rapi; panitia acara repot bikin feed Instagram tiap minggu',notfound:'Template feed acara yang gampang diedit di HP dan murah',buyer:'Penjual kue di grup RT, pemilik warung sekitar rumah, panitia acara',buyerWhy:'Tidak bisa desain, tidak sempat, ingin dagangannya terlihat lebih menarik',contacts:'312',waGroups:'9',fIg:'640',fTt:'1200',fYt:'',fOther:'',circles:['Keluarga besar','Teman sekelas / angkatan','Organisasi & kepanitiaan','Tetangga & RT','Usaha keluarga & pelanggannya'],circleNote:'Grup RT 80 anggota, banyak yang jualan dari rumah; grup kelas 36 orang; ibu punya usaha katering dengan pelanggan tetap',budget:'Rp0, pakai yang sudah ada',hours:'3–7 jam',mix:'campur'},
+  {label:'Servis motor',skills:'Servis motor, Kelistrikan, ganti oli, setel rantai',help:'Motor mogok, lampu mati, minta dicek sebelum mudik',tools:'Kunci set lengkap, multimeter, motor sendiri',learning:'Motor injeksi dan scanner',interest:'Modifikasi motor, touring',annoy:'Antre bengkel lama sekali tiap Sabtu',complaints:'Teman malas servis rutin karena antre; tetangga tidak tahu kapan harus ganti oli; driver ojol di pangkalan rugi waktu kalau motornya rusak',notfound:'Pengingat jadwal servis yang gampang dan jasa servis yang mau datang ke rumah',buyer:'Driver ojol di pangkalan dekat rumah, teman yang bawa motor, tetangga',buyerWhy:'Tidak mau kehilangan waktu kerja, takut dibohongi bengkel, butuh cepat',contacts:'420',waGroups:'6',fIg:'150',fTt:'80',fYt:'',fOther:'',circles:['Keluarga besar','Teman sekelas / angkatan','Tetangga & RT','Klub olahraga','Tempat PKL / magang / kerja'],circleNote:'Klub motor 40 anggota; pangkalan ojol 15 driver di ujung gang; bengkel tempat magang',budget:'Sampai Rp100 ribu',hours:'7–14 jam',mix:'jasa'},
+  {label:'Excel & keuangan',skills:'Excel / Sheets, Akuntansi dasar, Python dasar, presentasi',help:'Bikin rumus Excel, merapikan laporan keuangan organisasi, mengajari statistik',tools:'Laptop, internet rumah',learning:'Vibe coding dan dashboard',interest:'Keuangan pribadi, UMKM, produktivitas',annoy:'Catatan bendahara organisasi selalu berantakan di akhir periode',complaints:'Ibu yang jualan katering tidak tahu untung bersihnya; bendahara organisasi pusing bikin laporan pertanggungjawaban; teman bingung mengatur uang saku bulanan',notfound:'Template laporan keuangan organisasi yang sederhana dan berbahasa Indonesia',buyer:'Bendahara organisasi dan kepanitiaan, pemilik usaha kecil di sekitar rumah, teman yang baru mulai jualan',buyerWhy:'Takut salah hitung, butuh laporan rapi dengan cepat, tidak paham rumus',contacts:'540',waGroups:'14',fIg:'910',fTt:'',fYt:'',fOther:'230',circles:['Teman sekelas / angkatan','Organisasi & kepanitiaan','Tempat ibadah','Alumni','Usaha keluarga & pelanggannya'],circleNote:'12 bendahara organisasi yang saling kenal; grup pengajian 60 orang; ibu punya katering dengan 50 pelanggan',budget:'Rp0, pakai yang sudah ada',hours:'3–7 jam',mix:'campur'}
+];
+let exIdx=-1;
+
+/* ---------- Gemini API Integration ---------- */
+const apiKey="";
+const GEMINI_URL=`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+const ERR={
+  rate_limited:'Batas pemakaian Gemini AI sedang tercapai. Tunggu beberapa menit, lalu coba lagi.',
+  refused:'Gemini AI menolak permintaan ini. Ubah beberapa isian lalu coba lagi.',
+  empty_completion:'Gemini AI tidak memberi jawaban. Coba lagi.',
+  prompt_too_large:'Isianmu terlalu panjang. Ringkas sedikit lalu coba lagi.',
+  invalid_json:'Jawaban terpotong atau tidak terbaca. Coba lagi.',
+  cancelled:'Dihentikan sebelum selesai.'
+};
+const codeOf=e=>e&&(e.code||(e.name==='AbortError'?'cancelled':''));
+const errMsg=e=>ERR[codeOf(e)]||'Koneksi ke Gemini AI terputus. Coba lagi.';
+
+async function callGemini(prompt,{signal,onText}={}){
+  const delays=[1000,2000,4000,8000];
+  let lastErr=null;
+  for(let attempt=0;attempt<=delays.length;attempt++){
+    if(signal&&signal.aborted)throw{name:'AbortError',code:'cancelled'};
+    try{
+      const payload={
+        contents:[{parts:[{text:prompt}]}],
+        generationConfig:{temperature:0.75}
+      };
+      const res=await fetch(GEMINI_URL,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(payload),
+        signal
+      });
+      if(!res.ok){
+        if(res.status===429||res.status>=500){
+          lastErr={code:res.status===429?'rate_limited':'network'};
+          if(attempt<delays.length){await sleep(delays[attempt]);continue}
+          throw lastErr;
+        }
+        throw{code:res.status===400?'prompt_too_large':'network'};
+      }
+      const data=await res.json();
+      const cand=data&&data.candidates&&data.candidates[0];
+      if(!cand){
+        if(data&&data.promptFeedback&&data.promptFeedback.blockReason)throw{code:'refused'};
+        throw{code:'empty_completion'};
+      }
+      if(cand.finishReason==='SAFETY'||cand.finishReason==='RECITATION')throw{code:'refused'};
+      const text=(cand.content&&cand.content.parts||[]).map(p=>p.text||'').join('');
+      if(!text.trim())throw{code:'empty_completion'};
+
+      // Simulasi kemunculan bertahap baris demi baris agar UX tetap interaktif dan mulus
+      if(typeof onText==='function'){
+        const lines=text.split('\n');
+        let acc='';
+        for(let idx=0;idx<lines.length;idx++){
+          if(signal&&signal.aborted)throw{name:'AbortError',code:'cancelled',text:acc};
+          acc+=(idx>0?'\n':'')+lines[idx];
+          onText({text:acc});
+          if(lines[idx].trim().startsWith('{'))await sleep(90);
+        }
+      }
+      return{text,truncated:cand.finishReason==='MAX_TOKENS'};
+    }catch(e){
+      if(e&&e.name==='AbortError')throw{name:'AbortError',code:'cancelled',text:e.text};
+      lastErr=e;
+      if(attempt<delays.length&&(!e.code||e.code==='network'||e.code==='rate_limited')){
+        await sleep(delays[attempt]);
+        continue;
+      }
+      throw e;
+    }
+  }
+  throw lastErr||{code:'network'};
+}
+
+function parseLoose(t){
+  t=String(t||'').trim();const f=t.match(/```(?:json)?\s*([\s\S]*?)```/i);if(f)t=f[1].trim();
+  try{return JSON.parse(t)}catch{}
+  const a=t.indexOf('{'),b=t.lastIndexOf('}');
+  if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch{}}
+  return null;
+}
+
+/* ---------- toast & modal ---------- */
+let tT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),2800)}
+function copy(text,ok){
+  const fb=()=>{const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;left:-9999px;opacity:0';document.body.appendChild(t);t.select();let r=false;try{r=document.execCommand('copy')}catch{}t.remove();toast(r?ok:'Tidak bisa menyalin otomatis. Pilih teksnya lalu salin manual.')};
+  try{navigator.clipboard.writeText(text).then(()=>toast(ok),fb)}catch{fb()}
+}
+function downloadBlob(filename,content,mime){
+  try{
+    const blob=new Blob([content],{type:mime});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=filename;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    toast('File '+filename+' diunduh.');
+  }catch{
+    toast('Unduhan gagal. Gunakan tombol Salin.');
+  }
+}
+let lastFocus=null;
+function openModal(html){lastFocus=document.activeElement;$('sheet').innerHTML=html;$('modal').hidden=false;setTimeout(()=>{const f=$('sheet').querySelector('[data-autofocus]')||$('sheet').querySelector('button');if(f)f.focus()},30)}
+function closeModal(){$('modal').hidden=true;$('sheet').innerHTML='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeModal()});
+
+/* ---------- form ---------- */
+function readForm(){FIELDS.forEach(k=>{S.form[k]=$(k).value})}
+function writeForm(){
+  FIELDS.forEach(k=>{const el=$(k);const v=S.form[k];if(v===undefined||v===null)return;
+    if(el.tagName==='SELECT'){if([...el.options].some(o=>o.value===String(v)))el.value=String(v)}else el.value=v});
+  syncChips();refreshSide();
+}
+const reach=()=>{const f=S.form;return{c:num(f.contacts),g:num(f.waGroups),k:arr(f.circles).length,f:num(f.fIg)+num(f.fTt)+num(f.fYt)+num(f.fOther)}};
+
+$('skillChips').innerHTML=SKILLS.map(s=>`<button type="button" class="chip" data-skill="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('');
+$('circleChips').innerHTML=CIRCLES.map(s=>`<button type="button" class="chip" data-circle="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('');
+const parts=v=>String(v||'').split(/,|\n|;/).map(x=>x.trim()).filter(Boolean);
+function syncChips(){
+  const have=parts($('skills').value).map(x=>x.toLowerCase());
+  document.querySelectorAll('[data-skill]').forEach(b=>b.setAttribute('aria-pressed',have.includes(b.dataset.skill.toLowerCase())));
+  document.querySelectorAll('[data-circle]').forEach(b=>b.setAttribute('aria-pressed',S.form.circles.includes(b.dataset.circle)));
+}
+$('skillChips').addEventListener('click',e=>{
+  const b=e.target.closest('[data-skill]');if(!b)return;const s=b.dataset.skill;const ta=$('skills');
+  const list=parts(ta.value);const i=list.findIndex(x=>x.toLowerCase()===s.toLowerCase());
+  if(i>=0)list.splice(i,1);else list.push(s);
+  ta.value=list.join(', ');ta.classList.remove('err');onForm();
+});
+$('circleChips').addEventListener('click',e=>{
+  const b=e.target.closest('[data-circle]');if(!b)return;const s=b.dataset.circle;const c=S.form.circles;
+  const i=c.indexOf(s);if(i>=0)c.splice(i,1);else c.push(s);onForm();
+});
+function onForm(){readForm();syncChips();refreshSide();markDone();save()}
+$('formArea').addEventListener('input',e=>{if(e.target.matches('input,textarea,select')){e.target.classList.remove('err');onForm()}});
+$('formArea').addEventListener('change',e=>{if(e.target.matches('select'))onForm()});
+
+function drawRings(){
+  const r=reach();
+  const ring=(rad,n,max,cls,dr)=>{let s='';const cnt=Math.min(max,n);for(let i=0;i<cnt;i++){const a=-Math.PI/2+i*2*Math.PI/cnt+rad/90;s+=`<circle class="${cls}" cx="${(160+rad*Math.cos(a)).toFixed(1)}" cy="${(160+rad*Math.sin(a)).toFixed(1)}" r="${dr}"/>`}return s};
+  const dc=r.c?Math.max(3,Math.round(Math.log10(r.c+1)*7)):0;
+  const dg=(r.g+r.k)?Math.min(26,(r.g+r.k)*2):0;
+  const df=r.f?Math.max(3,Math.round(Math.log10(r.f+1)*8)):0;
+  $('rings').innerHTML=`<circle class="band" cx="160" cy="160" r="136"/><circle class="band" cx="160" cy="160" r="100"/><circle class="band" cx="160" cy="160" r="64"/>${ring(136,df,34,'d3',5)}${ring(100,dg,26,'d2',6)}${ring(64,dc,18,'d1',6.5)}<circle class="core" cx="160" cy="160" r="38"/><text class="core-t" x="160" y="165.5" text-anchor="middle">Kamu</text>`;
+  $('rings').setAttribute('aria-label',`Zone of influence: ${r.c} kontak di HP, ${r.g} grup WhatsApp dan ${r.k} lingkaran, ${r.f} follower`);
+  $('lgC').textContent=fmt(r.c)+' kontak';
+  $('lgG').textContent=fmt(r.g)+' grup · '+r.k+' lingkaran';
+  $('lgF').textContent=fmt(r.f);
+  let ins;
+  if(!r.c&&!r.g&&!r.k&&!r.f)ins='Isi jumlah kontak, grup, dan follower di langkah 2. Cincinnya akan terisi.';
+  else if(!r.c&&!r.g&&!r.k)ins='Follower saja jarang cukup untuk pembeli pertama. Tambahkan kontak dan komunitasmu.';
+  else if(r.f<1000)ins='Pembeli pertamamu kemungkinan besar datang lewat chat langsung dan grup, bukan konten viral. Ide akan diarahkan ke sana.';
+  else ins='Follower-mu cukup untuk uji lewat konten, tapi chat langsung ke lingkar 1 dan 2 tetap jalur tercepat.';
+  $('insight').textContent=ins;
+}
+function refreshSide(){
+  drawRings();const f=S.form,r=reach();const has=k=>!!String(f[k]||'').trim();
+  $('rdSkill').classList.toggle('ok',has('skills'));
+  $('rdLove').classList.toggle('ok',has('interest'));
+  $('rdProb').classList.toggle('ok',has('complaints'));
+  $('rdBuyer').classList.toggle('ok',has('buyer'));
+  $('rdReach').classList.toggle('ok',r.c+r.g+r.k+r.f>0);
+}
+function validate(upTo){
+  readForm();
+  const keys=Object.keys(REQ).filter(k=>REQ[k]<=upTo);
+  const miss=keys.filter(k=>!String($(k).value).trim());
+  keys.forEach(k=>$(k).classList.toggle('err',miss.includes(k)));
+  if(miss.length){const k=miss[0];go(REQ[k]);setTimeout(()=>$(k).focus(),120);toast('Lengkapi '+miss.length+' isian wajib yang ditandai merah');return false}
+  return true;
+}
+
+/* ---------- navigation ---------- */
+function go(n){
+  step=n;
+  $('formArea').hidden=n>2;
+  document.querySelectorAll('section[data-step]').forEach(s=>{s.hidden=Number(s.dataset.step)!==n});
+  document.querySelectorAll('.track button').forEach(b=>{if(Number(b.dataset.go)===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  markDone();
+  if(n===3)renderIdeas();
+  if(n===4)renderAngka();
+  if(n===5)renderKits();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const cnt=k=>{const P=arr(k.people);const st=p=>Number(p.status)||0;return{sent:P.filter(p=>st(p)>=1).length,book:P.filter(p=>st(p)===2).length,paid:P.filter(p=>st(p)===3).length,todo:P.filter(p=>st(p)===0).length}};
+const passed=k=>{const c=cnt(k);return c.paid>=1||c.book+c.paid>=3};
+function markDone(){
+  const f=S.form;const sel=ideaByNo(S.sel);
+  const d={1:!!String(f.skills||'').trim(),2:!!String(f.complaints||'').trim()&&!!String(f.buyer||'').trim(),3:S.ideas.length>0,4:!!(sel&&nums(sel).need),5:S.kits.some(passed)};
+  document.querySelectorAll('.track button').forEach(b=>b.classList.toggle('done',!!d[b.dataset.go]));
+}
+document.querySelector('.track').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(Number(b.dataset.go))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b)go(Number(b.dataset.goto))});
+$('next1').onclick=()=>{if(validate(1))go(2)};
+$('back2').onclick=()=>go(1);
+$('gen2').onclick=()=>genIdeas();
+$('genSide').onclick=()=>genIdeas();
+$('exBtn').onclick=()=>{
+  let i;do{i=Math.floor(Math.random()*EX.length)}while(i===exIdx&&EX.length>1);exIdx=i;
+  const ex=EX[i];FIELDS.forEach(k=>{S.form[k]=ex[k]??''});S.form.circles=ex.circles.slice();
+  writeForm();FIELDS.forEach(k=>$(k).classList.remove('err'));markDone();save();toast('Contoh isian: '+ex.label);
+};
+$('resetBtn').onclick=()=>{
+  const b=$('resetBtn');
+  if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Klik lagi untuk kosongkan';setTimeout(()=>{delete b.dataset.sure;b.textContent='Kosongkan'},3500);return}
+  delete b.dataset.sure;b.textContent='Kosongkan';
+  FIELDS.forEach(k=>{const el=$(k);el.value=el.tagName==='SELECT'?([...el.options].find(o=>o.defaultSelected)||el.options[0]).value:'';el.classList.remove('err')});
+  S.form={circles:[]};readForm();syncChips();refreshSide();markDone();save();toast('Isian dikosongkan');
+};
+
+/* ---------- numbers ---------- */
+const ideaByNo=no=>S.ideas.find(i=>Number(i.no)===Number(no));
+const kitOf=i=>S.kits.find(x=>x.status==='done'&&x.idea.name===i.name)||null;
+function est(i){
+  const k=kitOf(i),p0=k?arr(k.data&&k.data.packages)[0]:null;
+  const price=(p0&&(num(p0.priceNum)||num(p0.price)))||num(i.priceNum);
+  const hasCost=!(i.costNum===undefined||i.costNum===null||i.costNum==='');
+  return{price,cost:hasCost?num(i.costNum):null};
+}
+function calcOf(i){
+  if(!S.calc[i.name]){const e=est(i);S.calc[i.name]={market:'',price:e.price||'',cost:e.cost===null?'':e.cost,kw:i.keyword||''}}
+  return S.calc[i.name];
+}
+const freeTotal=()=>FREE.reduce((s,[k])=>s+num(S.freedom[k]),0);
+function nums(i){
+  const c=S.calc[i.name]||{};const price=num(c.price),cost=num(c.cost),market=num(c.market),free=freeTotal(),profit=price-cost;
+  return{price,cost,market,free,profit,pot:market*price,margin:price?Math.round(profit/price*100):0,need:free>0&&profit>0?Math.ceil(free/profit):0};
+}
+function weekText(need){if(!need)return'';const w=need/4.33;if(w<1)return'kurang dari 1 per minggu';const lo=Math.floor(w),hi=Math.ceil(w);return(lo===hi?'sekitar '+lo:'sekitar '+lo+'–'+hi)+' per minggu'}
+
+/* ---------- prompts ---------- */
+function profileText(){
+  const f=S.form,r=reach(),L=[];
+  const add=(label,v)=>{v=String(v??'').trim();if(v)L.push('- '+label+': '+v)};
+  L.push('[KEAHLIAN DAN MINAT]');add('Keahlian',f.skills);add('Orang sering minta tolong soal',f.help);add('Minat',f.interest);add('Alat yang dimiliki',f.tools);add('Sedang dipelajari',f.learning);
+  L.push('','[KEBUTUHAN / KERESAHAN DI SEKITAR]');add('Hal yang bikin jengkel minggu ini',f.annoy);add('Keluhan yang sering didengar',f.complaints);add('Dicari tapi tidak ketemu atau kemahalan',f.notfound);
+  L.push('','[NILAI EKONOMI / SIAPA YANG MEMBAYAR]');add('Paling mungkin bayar duluan',f.buyer);add('Alasan mereka mau bayar',f.buyerWhy);
+  L.push('','[ZONE OF INFLUENCE]');
+  L.push('- Lingkar 1, kenal langsung: '+r.c+' kontak di HP');
+  L.push('- Lingkar 2, komunitas: '+r.g+' grup WhatsApp aktif'+(r.k?'; lingkaran: '+f.circles.join(', '):''));
+  add('3 kelompok yang paling mudah dihubungi dan paling ingin dibantu',f.circleNote);
+  L.push('- Lingkar 3, follower: total '+r.f+' (Instagram '+num(f.fIg)+', TikTok '+num(f.fTt)+', YouTube '+num(f.fYt)+', lainnya '+num(f.fOther)+')');
+  L.push('','[BATASAN]');add('Modal awal',f.budget);add('Waktu per minggu',f.hours);
+  return L.join('\n');
+}
+function ideaPrompt(){
+  return `Kamu mentor usaha yang membantu anak muda Indonesia mendapatkan pembeli pertama dari keahlian yang sudah mereka punya. Pakai pendekatan problem-first, IKIGAI (keahlian, minat, kebutuhan, nilai ekonomi), dan Million Dollar Weekend: jual dulu ke zone of influence (orang yang sudah kenal), validasi dengan uang sungguhan, baru bangun yang lebih besar.
+
+${profileText()}
+
+TUGAS: Tulis tepat 10 ide usaha yang paling layak diuji minggu ini.
+
+JENIS ("kind"), pilih satu:
+- "jasa": mengerjakan sesuatu untuk orang lain (desain, servis, les, admin, foto, dan sejenisnya).
+- "produk": produk digital siap pakai (template, checklist, ebook tipis, preset, paket file, kelas rekaman).
+- "aplikasi": aplikasi web atau HP sederhana, bot, kalkulator, atau tools yang bisa dibuat dengan no-code atau vibe coding.
+Komposisi: ${MIX[S.form.mix]||MIX.campur}.
+
+ATURAN:
+- Setiap ide memakai keahlian atau alat yang SUDAH dimiliki dan menjawab keresahan yang disebut di data, bukan masalah umum.
+- Bedakan pengguna ("user", yang memakai) dan pembayar ("buyer", yang memegang dompet). Boleh sama.
+- Pembeli pertama datang dari lingkar terdekat. Isi "firstRing" dengan "kontak", "komunitas", atau "follower". Kalau follower di bawah 1.000, jangan bergantung pada konten viral.
+- Versi pertama harus bisa ditawarkan dalam 48 jam. Untuk aplikasi, versi pertama boleh berupa layanan manual atau prototipe sederhana yang menunjukkan cara kerjanya.
+- Modal dan waktu sesuai batasan. Harga dalam rupiah, wajar untuk pembeli di lingkaran tersebut. "priceNum" dan "costNum" = harga jual dan perkiraan biaya per unit dalam rupiah, berupa angka.
+- "keyword" = 1-3 kata kunci untuk dicek di Google Trends.
+- Dilarang: ide yang butuh izin khusus atau modal besar, angka penghasilan atau data pasar karangan, ide kembar beda nama, pembeli yang kabur.
+
+SKOR 1-5 (5 paling baik): "mendesak" (seberapa mengganggu masalahnya), "cocok" (sesuai keahlian dan alat), "dekat" (pembayarnya ada di lingkaran pengguna), "hemat" (modal kecil), "cepat" (cepat dapat pembeli pertama).
+
+Bahasa Indonesia santai tapi rapi, sapa pengguna dengan "kamu". Tiap field teks cukup 1 kalimat pendek.
+
+FORMAT (dibaca mesin): JSON Lines, satu objek JSON per baris, tanpa teks lain, tanpa markdown, tanpa code fence, tanpa baris kosong. Urutkan dari yang paling layak.
+{"type":"idea","no":1,"name":"Nama ide singkat","kind":"jasa","pitch":"Apa yang kamu bantu dan untuk siapa","user":"Yang memakai","buyer":"Yang membayar, spesifik","problem":"Keresahan yang diselesaikan","offer":"Apa persisnya yang dikerjakan atau diserahkan","price":"Rp35.000 per desain","priceNum":35000,"costNum":5000,"firstRing":"kontak","firstMove":"Langkah pertama yang bisa dilakukan hari ini","whyYou":"Kenapa kamu cocok mengerjakannya","cost":"Modal awal","keyword":"jasa desain menu","scores":{"mendesak":4,"cocok":5,"dekat":4,"hemat":5,"cepat":4}}
+Baris terakhir:
+{"type":"pick","no":1,"why":"Kenapa ide ini paling layak dicoba duluan","ladder":"Bagaimana ide ini bisa naik kelas, misalnya dari jasa ke produk digital lalu ke aplikasi"}
+Mulai sekarang dengan baris ide pertama.`;
+}
+function kitPrompt(i){
+  const n=nums(i),A=[];
+  if(n.price)A.push('- Harga yang dipakai: '+rp(n.price));
+  if(n.price)A.push('- Biaya per unit: '+rp(n.cost)+'; profit per unit '+rp(n.profit));
+  if(n.need)A.push('- Target profit per bulan: '+rp(n.free)+'; butuh '+n.need+' pembeli per bulan');
+  return `Kamu mentor usaha yang memandu pemula menjalankan validasi pra-jual: dalam 48 jam dapatkan 1 pesanan yang dibayar atau 3 booking dari orang yang dikenal. Like dan pujian tidak dihitung.
+
+${profileText()}
+
+IDE YANG DIUJI:
+- Nama: ${i.name}
+- Jenis: ${TYPE[i.kind]}
+- Ringkasan: ${i.pitch||''}
+- Pengguna: ${i.user||i.buyer||''}
+- Pembayar: ${i.buyer||''}
+- Keresahan: ${i.problem||''}
+- Yang diserahkan: ${i.offer||''}
+- Lingkar pertama: ${RING[i.firstRing]}
+${A.length?'\nANGKA DARI MODEL BISNIS 1 MENIT:\n'+A.join('\n')+'\n':''}
+TUGAS: Susun kit pra-jual 48 jam yang langsung bisa dipakai. Semua isi harus spesifik untuk ide dan lingkaran di atas.
+- gaps: 3 celah yang belum diisi kompetitor atau opsi umum, ditulis sebagai keunggulan ide ini.
+- uvp: 1 kalimat UVP (maksimal 16 kata) yang membuat penawaran ini lebih praktis, lebih murah, atau lebih cepat dari opsi umum. angle: "praktis", "murah", atau "cepat". subline: 1-2 kalimat penjelas.
+- guarantee: jaminan sederhana yang jujur dan sanggup dipenuhi.
+- packages: 2-3 paket.${n.price?' Paket pertama memakai harga '+rp(n.price)+'.':''} priceNum = harga dalam rupiah berupa angka.
+- firstVersion: 4-6 langkah membuat MVP, versi paling simpel yang menyelesaikan 1 masalah, dalam 48 jam dengan alat gratis. tools: alat gratis yang dipakai.
+- people: tepat 10 kandidat dari zone of influence pengguna, urut dari lingkar paling dekat. who = tipe orang yang spesifik (contoh: "Ketua kelas yang mengurus kaos angkatan"), from = kenal dari mana (teman, keluarga, tetangga, alumni, komunitas, dan sebagainya), why = kenapa mungkin butuh, ring = kontak | komunitas | follower.
+- chat: pesan WhatsApp yang natural, pendek, dan tidak memaksa. Pakai [nama] untuk nama penerima. presell = pesan pra-jual personal: manfaat, harga, kuota yang jujur sesuai kapasitas (misalnya "minggu ini aku cuma ambil 5 orang"), sertakan [link Figma Make] supaya dia bisa melihat halaman penawaranmu, lalu akhiri dengan "Mau?". referral = PS yang meminta rekomendasi kenalan lain yang mungkin butuh. followup = menyapa lagi setelah 24 jam.
+- objections: 3 keberatan yang paling mungkin muncul, masing-masing dengan jawaban yang jujur.
+- caption: status WhatsApp atau Instagram 3-5 baris.
+- proof: cara mengumpulkan bukti asli (screenshot pembayaran, foto hasil, testimoni) setelah pembeli pertama.
+- next: kalau target tercapai apa langkah berikutnya; kalau belum, apa yang diubah (harga, frekuensi, segmen pembeli, atau penawarannya).
+Dilarang: testimoni karangan, diskon atau batas waktu palsu, kuota palsu, janji hasil yang tidak pasti.
+
+Balas HANYA satu objek JSON, tanpa code fence:
+{"gaps":["","",""],"uvp":"","angle":"praktis","subline":"","guarantee":"","packages":[{"name":"","price":"Rp","priceNum":0,"includes":[""]}],"firstVersion":[""],"tools":[""],"people":[{"ring":"kontak","who":"","from":"","why":""}],"chat":{"presell":"","referral":"","followup":""},"objections":[{"q":"","a":""}],"caption":"","proof":"","next":""}`;
+}
+
+/* ---------- ideas ---------- */
+const kindOf=k=>{k=String(k||'').toLowerCase();return k.startsWith('apl')||k.includes('app')||k.includes('tool')?'aplikasi':(k.startsWith('prod')||k.includes('digital'))?'produk':'jasa'};
+const ringOf=r=>{r=String(r||'').toLowerCase();return r.startsWith('fol')?'follower':r.startsWith('kom')?'komunitas':'kontak'};
+const c5=n=>Math.max(0,Math.min(5,Math.round(Number(n)||0)));
+const total=i=>SC.reduce((s,[k])=>s+c5(i.scores&&i.scores[k]),0);
+function parseLine(l){l=String(l||'').trim().replace(/^```(?:json)?/,'').replace(/```$/,'').replace(/,$/,'').trim();if(!l.startsWith('{'))return null;try{return JSON.parse(l)}catch{return null}}
+function setBusy(){
+  ['gen2','genSide'].forEach(id=>{$(id).disabled=busy});
+  document.querySelectorAll('[data-sel],#toKit').forEach(b=>{b.disabled=busy});
+}
+function prog3(show,t,s){
+  $('prog3').hidden=!show;if(!show)return;
+  if(t)$('prog3T').textContent=t;if(s!==undefined)$('prog3S').textContent=s;
+  $('bar3').style.width=Math.min(100,S.ideas.length*10)+'%';
+}
+function note3(html){const n=$('note3');n.innerHTML=html;n.hidden=!html}
+async function genIdeas(){
+  if(busy){toast('Tunggu proses yang sedang berjalan selesai');return}
+  if(!validate(2))return;
+  save();go(3);note3('');
+  const prev={ideas:S.ideas,pick:S.pick,stamp:S.stamp,sel:S.sel};
+  S.ideas=[];S.pick=null;S.sel=null;busy=true;filter='all';setBusy();
+  prog3(true,'Membaca bekal dan lingkaranmu bersama Gemini AI…','Biasanya ide pertama muncul dalam 10–30 detik.');
+  renderIdeas();
+  ctl=new AbortController();
+  const feed=(text,final)=>{
+    const L=String(text||'').split('\n');if(!final)L.pop();
+    const objs=L.map(parseLine).filter(Boolean);
+    const got=objs.filter(o=>o.type!=='pick'&&o.name).slice(0,10);
+    let changed=false;
+    for(let x=S.ideas.length;x<got.length;x++){const o=got[x];o.no=Number(o.no)||x+1;o.kind=kindOf(o.kind);o.firstRing=ringOf(o.firstRing);S.ideas.push(o);changed=true}
+    const p=objs.find(o=>o.type==='pick');if(p&&!S.pick){S.pick=p;changed=true}
+    if(changed){renderIdeas();const last=S.ideas[S.ideas.length-1];prog3(true,S.ideas.length<10?'Menulis ide ke-'+(S.ideas.length+1)+'…':'Menimbang ide terbaik…',last?S.ideas.length+' dari 10 ide siap. Terakhir: '+last.name:'')}
+  };
+  let err=null,truncated=false;
+  try{const r=await callGemini(ideaPrompt(),{signal:ctl.signal,onText:({text})=>feed(text,false)});feed(r.text,true);truncated=!!r.truncated}
+  catch(e){if(e&&e.text)feed(e.text,true);err=e}
+  busy=false;ctl=null;setBusy();prog3(false);
+  if(!S.ideas.length&&prev.ideas.length)Object.assign(S,prev);else if(S.ideas.length){S.stamp=nowStr();S.sel=S.pick?Number(S.pick.no):S.ideas[0].no}
+  save();renderIdeas();
+  if(err){
+    if(codeOf(err)==='cancelled')toast('Dihentikan. '+S.ideas.length+' ide tersimpan.');
+    else note3(`<b>Daftar ide belum selesai.</b><span>${esc(errMsg(err))}</span><div><button type="button" class="btn btn-sm" data-retry="ideas">Coba lagi</button></div>`);
+  }else if(!S.ideas.length)note3('<b>Jawaban tidak terbaca.</b><span>Klik Coba lagi.</span><div><button type="button" class="btn btn-sm" data-retry="ideas">Coba lagi</button></div>');
+  else if(truncated)note3('<b>Jawaban terpotong.</b><span>Berhenti di ide ke-'+S.ideas.length+'. Ide yang sudah muncul tetap bisa dipakai.</span>');
+  else toast(S.ideas.length+' ide siap. Pilih satu untuk diuji 48 jam.');
+}
+$('stop3').onclick=()=>{if(ctl)ctl.abort()};
+function card(i){
+  const best=S.pick&&Number(S.pick.no)===Number(i.no);
+  const row=(t,v)=>v?`<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`:'';
+  const sameUser=!i.user||String(i.user).trim().toLowerCase()===String(i.buyer||'').trim().toLowerCase();
+  return `<article class="idea${best?' best':''}">
+    <div class="idea-top"><span class="no">#${pad(i.no)}</span><span class="tag t-${i.kind}">${TYPE[i.kind]}</span>${best?'<span class="tag t-best">Disarankan</span>':''}<span class="tot">${total(i)}<small>/25</small></span></div>
+    <h3>${esc(i.name)}</h3>
+    <p class="pitch">${esc(i.pitch)}</p>
+    <dl class="facts">${sameUser?row('Pembeli',i.buyer):row('Pengguna',i.user)+row('Pembayar',i.buyer)}${row('Harga',i.price)}<div><dt>Mulai dari</dt><dd><i class="ringdot r-${i.firstRing}"></i>${RING[i.firstRing]}</dd></div></dl>
+    <div class="meters">${SC.map(([k,l])=>{const v=c5(i.scores&&i.scores[k]);return `<div class="m"><span>${l}</span><div class="pips" role="img" aria-label="${l} ${v} dari 5">${[1,2,3,4,5].map(x=>`<i class="${x<=v?'on':''}"></i>`).join('')}</div></div>`}).join('')}</div>
+    <details class="more"><summary>Detail ide</summary><dl class="facts">${row('Keresahan',i.problem)}${row('Yang kamu kerjakan',i.offer)}${row('Kenapa kamu',i.whyYou)}${row('Modal',i.cost)}${row('Langkah pertama hari ini',i.firstMove)}</dl></details>
+    <button type="button" class="btn btn-blue go" data-sel="${esc(i.no)}"${busy?' disabled':''}>Pilih & hitung angkanya →</button>
+  </article>`;
+}
+function renderIdeas(){
+  const I=S.ideas,n=I.length;
+  $('s3Title').textContent=busy?'Menyusun 10 ide untukmu':n?n+' ide yang bisa kamu uji':'10 ide yang bisa kamu uji';
+  $('s3Sub').textContent=busy?'Kartu muncul satu per satu begitu selesai ditulis.':n?'Dibuat '+S.stamp+'. Pilih satu, uji ke orang sungguhan selama 48 jam, baru hitung angkanya.':'';
+  const p=!busy&&S.pick&&ideaByNo(S.pick.no);
+  $('pick').hidden=!p;
+  if(p)$('pick').innerHTML=`<div class="big">#${pad(p.no)}</div><div><p class="pk">Mulai dari sini</p><h2>${esc(p.name)}</h2><p>${esc(S.pick.why)}</p>${S.pick.ladder?`<p class="ladder"><b>Naik kelas:</b> ${esc(S.pick.ladder)}</p>`:''}</div><button type="button" class="btn btn-blue" data-sel="${esc(p.no)}">Hitung angkanya →</button>`;
+  const c={jasa:0,produk:0,aplikasi:0};I.forEach(i=>{c[i.kind]=(c[i.kind]||0)+1});
+  $('seg').innerHTML=[['all','Semua',n],['jasa','Jasa',c.jasa],['produk','Produk digital',c.produk],['aplikasi','Aplikasi',c.aplikasi]].map(([k,l,x])=>`<button type="button" data-f="${k}" aria-pressed="${filter===k}">${l} ${x}</button>`).join('');
+  $('tools3').hidden=!n;
+  let L=I.filter(i=>filter==='all'||i.kind===filter);
+  L=L.slice().sort(sort==='score'&&!busy?(a,b)=>total(b)-total(a)||a.no-b.no:(a,b)=>a.no-b.no);
+  $('ideas').innerHTML=L.map(card).join('');
+  $('empty3').hidden=n>0||busy;
+  markDone();
+}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;renderIdeas()}});
+$('sortSeg').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;sort=b.dataset.sort;$('sortSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderIdeas()});
+document.querySelector('section[data-step="3"]').addEventListener('click',e=>{
+  const t=e.target.closest('[data-sel]');if(t){S.sel=Number(t.dataset.sel);save();go(4);return}
+  const r=e.target.closest('[data-retry]');if(r){genIdeas()}
+});
+
+/* ---------- angka: model bisnis 1 menit ---------- */
+const money=(attr,key,val,label)=>`<label class="money"><span>Rp</span><input type="number" min="0" step="1000" inputmode="numeric" ${attr}="${key}" value="${esc(val)}" aria-label="${esc(label)}" placeholder="0"></label>`;
+function renderAngka(){
+  const v=$('angkaView');
+  if(!S.ideas.length){v.innerHTML=`<div class="empty"><h2 class="h2s">Belum ada ide</h2><p class="goal">Angka dihitung untuk satu ide. Cari 10 ide, lalu klik Pilih & hitung angkanya.</p><button type="button" class="btn btn-go" data-goto="3">Lihat 10 ide</button></div>`;return}
+  const i=ideaByNo(S.sel)||ideaByNo(S.pick&&S.pick.no)||S.ideas[0];S.sel=i.no;
+  const c=calcOf(i),f=S.freedom,r=reach(),tk=kitOf(i),tc=tk?cnt(tk):null;
+  const kw=c.kw||i.keyword||i.name;
+  v.innerHTML=`<div class="blk">
+    <div class="fld"><label for="selIdea">Ide yang dihitung</label><select id="selIdea">${S.ideas.map(x=>`<option value="${esc(x.no)}"${Number(x.no)===Number(i.no)?' selected':''}>#${pad(x.no)} · ${esc(x.name)}${kitOf(x)?' · sudah diuji':''}</option>`).join('')}</select></div>
+    <div class="idea-top"><span class="tag t-${i.kind}">${TYPE[i.kind]}</span><span class="goal">${esc(i.pitch)}</span></div>
+    ${tk?`<p class="near">Hasil uji 48 jam: <b>${tc.paid} dibayar</b> · <b>${tc.book} booking</b> · ${tc.sent} dikirim. Kalau harga yang laku berbeda, perbarui Tabel 1 dan 2.</p>`:`<p class="near">Harga dan biaya di bawah masih perkiraan AI. Ubah sesuai kenyataan, dan perbarui lagi setelah kamu menawarkannya ke kandidat.</p>`}
+  </div>
+  <div class="angka">
+    <section class="blk">
+      <div class="blk-h"><span class="n">Rp</span><h2 class="h2s">Angka Kebebasan</h2><p>Berapa yang kamu butuhkan tiap bulan supaya tidak merepotkan orang tua? Angka ini jadi target profit di Tabel 3. Tulis sendiri, tersimpan di browser ini saja.</p></div>
+      <div class="trows">${FREE.map(([k,l,s])=>`<div class="trow"><span>${l}${s?`<small>${s}</small>`:''}</span>${money('data-fr',k,f[k]??'',l)}</div>`).join('')}
+        <div class="trow res"><span>Angka Kebebasanmu / bulan</span><b id="aFree">Rp0</b></div></div>
+    </section>
+    <section class="blk">
+      <div class="blk-h"><span class="n">1</span><h2 class="h2s">Tabel 1 · Peluang pasar</h2><p>Kira-kira berapa orang atau usaha seperti pembelimu di lingkungan dan kotamu?</p></div>
+      <div class="trows">
+        <div class="trow"><span>Ukuran pasar<small>orang atau usaha</small></span><input type="number" min="0" inputmode="numeric" data-c="market" value="${esc(c.market)}" aria-label="Ukuran pasar" placeholder="Contoh: 300"></div>
+        <div class="trow"><span>Estimasi harga<small>per paket atau per unit</small></span>${money('data-c','price',c.price,'Estimasi harga')}</div>
+        <div class="trow res"><span>Potensi peluang pasar</span><b id="aPot">Rp0</b></div>
+      </div>
+      <p class="near">Pasar terdekatmu: <b>${fmt(r.c)} kontak</b> di HP dan <b>${fmt(r.g)} grup</b> aktif. Mulai dari sini sebelum pasar luas.</p>
+      <div class="fld"><label for="kw">Cek tren di Google Trends: apakah minatnya naik?</label><div class="two"><input type="text" id="kw" data-c="kw" value="${esc(kw)}"><a class="btn btn-sm" id="trendLink" href="#" target="_blank" rel="noopener noreferrer">Buka Google Trends ↗</a></div></div>
+      <div class="research"><b>Belum tahu ukuran pasarnya?</b> Minta AI meriset dengan mencari di internet, lalu isi angkanya di atas.<span class="hint">${esc(RESEARCH_HINT)}</span><div class="foot" style="margin:0"><button type="button" class="btn btn-sm btn-blue" id="rMarket">Salin prompt riset pasar</button><a class="btn btn-sm" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Buka Gemini AI ↗</a></div></div>
+    </section>
+    <section class="blk">
+      <div class="blk-h"><span class="n">2</span><h2 class="h2s">Tabel 2 · Profit bersih per unit</h2><p>Jangan terkecoh omzet. Hitung sisa uang yang benar-benar masuk kantong.</p></div>
+      <div class="trows">
+        <div class="trow"><span>Harga jual</span><span class="val" id="aPrice2">Rp0</span></div>
+        <div class="trow"><span>Biaya per unit<small>bahan, kuota, ongkos, tools berbayar</small></span>${money('data-c','cost',c.cost,'Biaya per unit')}</div>
+        <div class="trow res"><span>Profit bersih / unit</span><b id="aProfit">Rp0</b></div>
+      </div>
+      <p class="hint" id="aMargin"></p>
+    </section>
+    <section class="blk big3">
+      <div class="blk-h"><span class="n">3</span><h2 class="h2s">Tabel 3 · Target penjualan</h2></div>
+      <p class="formula">Angka Kebebasan ÷ Profit per unit = pembeli yang harus kamu kejar</p>
+      <div><span class="num" id="aNeed">–</span> <span class="unit">pembeli / bulan</span></div>
+      <p><span class="wk" id="aWeek" hidden></span></p>
+      <p class="hint" id="aNeedHint"></p>
+    </section>
+  </div>
+  <div class="verdict" id="aVerdict"></div>
+  <div class="foot"><button type="button" class="btn" data-goto="3">← Ganti ide</button><span class="sp"></span><button type="button" class="btn btn-go" id="toKit"${busy?' disabled':''}>${tk?'Buka kit uji 48 jam →':'Lanjut: Uji 48 jam →'}</button></div>`;
+  updateAngka();
+}
+const LEVERS=`<div class="levers"><div><b>1 · Harga / bundling</b>Bisakah dijual sebagai satu paket yang nilainya lebih besar?</div><div><b>2 · Frekuensi</b>Bisakah pembeli yang sama membeli lagi tiap minggu atau tiap bulan?</div><div><b>3 · Segmen pembeli</b>Adakah pembeli lain yang lebih butuh dan lebih mampu membayar?</div></div>`;
+function updateAngka(){
+  const i=ideaByNo(S.sel);if(!i||!$('aFree'))return;
+  const n=nums(i);
+  $('aFree').textContent=rp(n.free);
+  $('aPot').textContent=rp(n.pot);
+  $('aPrice2').textContent=rp(n.price);
+  $('aProfit').textContent=rp(n.profit);
+  $('aMargin').textContent=n.price&&n.profit>0?n.margin+'% dari harga jual benar-benar masuk kantong.':'';
+  $('aNeed').textContent=n.need?fmt(n.need):'–';
+  const wk=weekText(n.need);$('aWeek').hidden=!wk;$('aWeek').textContent=wk;
+  $('aNeedHint').textContent=!n.free?'Isi Angka Kebebasan dulu.':!n.price?'Isi estimasi harga di Tabel 1.':n.profit<=0?'Profit per unit masih nol atau minus.':n.need+' × '+rp(n.profit)+' = '+rp(n.need*n.profit);
+  const kw=String((S.calc[i.name]||{}).kw||i.name).trim();
+  $('trendLink').href='https://trends.google.com/trends/explore?geo=ID&q='+encodeURIComponent(kw);
+  const v=$('aVerdict');let cls,html;
+  if(!n.price){cls='v-mid';html='<p class="vt">Isi estimasi harga di Tabel 1 untuk mulai menghitung.</p>'}
+  else if(n.profit<=0){cls='v-warn';html='<p class="vt">Harga jual belum menutup biaya per unit. Coba putar salah satu variabel:</p>'+LEVERS}
+  else if(!n.free){cls='v-mid';html='<p class="vt">Isi Angka Kebebasan supaya target penjualannya terhitung.</p>'}
+  else{cls='v-mid';html='<p class="vt">Iterasi 60 detik: mau angkanya berubah? Putar variabelnya, lalu ubah harga atau biaya di atas.</p>'+LEVERS}
+  v.className='verdict '+cls;v.innerHTML=html;
+  markDone();save();
+}
+const av=$('angkaView');
+av.addEventListener('input',e=>{
+  const t=e.target,i=ideaByNo(S.sel);if(!i)return;
+  if(t.dataset.fr){S.freedom[t.dataset.fr]=t.value;updateAngka()}
+  else if(t.dataset.c){calcOf(i)[t.dataset.c]=t.value;updateAngka()}
+});
+av.addEventListener('change',e=>{if(e.target.id==='selIdea'){S.sel=Number(e.target.value);save();renderAngka()}});
+av.addEventListener('click',e=>{if(e.target.closest('#toKit'))startKit(ideaByNo(S.sel));else if(e.target.closest('#rMarket')){const i=ideaByNo(S.sel);if(i)copy(researchMarketPrompt(i),'Prompt riset pasar disalin')}});
+
+/* ---------- kit ---------- */
+const activeKit=()=>S.kits.find(k=>k.id===S.active)||S.kits[0]||null;
+function startKit(idea){
+  if(!idea)return;
+  if(busy){toast('Tunggu proses yang sedang berjalan selesai');return}
+  const ex=S.kits.find(k=>k.status==='done'&&k.idea.name===idea.name);
+  S.sel=idea.no;if(ex){S.active=ex.id;save();go(5);return}
+  genKit(idea);
+}
+async function genKit(idea){
+  if(busy){toast('Tunggu proses yang sedang berjalan selesai');return}
+  const kit={id:uid(),idea:JSON.parse(JSON.stringify(idea)),status:'running',data:null,people:[],done:{},start:null,created:nowStr()};
+  S.kits.unshift(kit);S.active=kit.id;busy=true;setBusy();go(5);
+  ctl=new AbortController();
+  try{
+    const r=await callGemini(kitPrompt(idea),{signal:ctl.signal,onText:({text})=>{const el=$('kitChars');if(el&&S.active===kit.id)el.textContent=(text.length/1000).toFixed(1)+' ribu karakter ditulis…'}});
+    const d=parseLoose(r.text);
+    if(!d||typeof d!=='object'||!(d.uvp||d.headline))throw{code:'invalid_json'};
+    kit.data=d;
+    kit.people=arr(d.people).slice(0,10).map(p=>({ring:ringOf(p&&p.ring),who:String(p&&p.who||''),from:String(p&&p.from||''),why:String(p&&p.why||''),name:'',status:0}));
+    while(kit.people.length<10)kit.people.push({ring:'kontak',who:'Orang lain yang kamu kenal',from:'',why:'',name:'',status:0});
+    kit.status='done';toast('Kit uji 48 jam siap');
+  }catch(e){kit.status='error';kit.error=errMsg(e)}
+  busy=false;ctl=null;setBusy();save();
+  if(step===5)renderKits();
+}
+function progressHtml(k){
+  const c=cnt(k),filled=Math.min(3,c.book+c.paid);
+  return [0,1,2].map(x=>`<i class="${filled>x?'on':''}">${filled>x?'✓':x+1}</i>`).join('')+(passed(k)?'<span class="pass">Lolos!</span>':'');
+}
+function renderTabs(){
+  const a=activeKit()||{};
+  $('kitTabs').innerHTML=S.kits.map(k=>{const c=cnt(k);return `<button type="button" class="ktab" role="tab" data-kit="${k.id}" aria-current="${k.id===a.id}" aria-selected="${k.id===a.id}"><b>${esc(k.idea.name)}</b><span>${TYPE[k.idea.kind]} · ${k.status==='running'?'sedang dibuat…':k.status==='error'?'gagal':c.paid+' dibayar · '+c.book+' booking'}</span></button>`}).join('');
+  $('kitTabs').hidden=S.kits.length<2;
+}
+function renderKits(){
+  renderTabs();
+  const v=$('kitView'),k=activeKit();
+  if(!k){v.innerHTML=`<p class="kick">Langkah 5 dari 5 · Uji 48 Jam</p><h1>Validasi pra-jual</h1><div class="empty"><h2 class="h2s">Belum ada ide yang diuji</h2><p class="goal">Pilih satu ide, cek angkanya, lalu klik Lanjut: Uji 48 jam. Kamu akan dapat UVP, paket harga, daftar 10 kandidat, pesan pra-jual, dan kerangka pitch.</p><button type="button" class="btn btn-go" data-goto="3">Lihat 10 ide</button></div>`;return}
+  const head=`<p class="kick">Langkah 5 dari 5 · Uji 48 Jam</p><div class="idea-top"><span class="tag t-${k.idea.kind}">${TYPE[k.idea.kind]}</span><span class="hint">dari ide #${pad(k.idea.no)}</span></div><h1 style="margin-top:10px">${esc(k.idea.name)}</h1>`;
+  if(k.status==='running'){v.innerHTML=`${head}<div class="panel"><div class="prog"><div class="spin"></div><div><b>Menyusun kit pra-jual 48 jam bersama Gemini AI…</b><div class="hint" id="kitChars">Biasanya 15–40 detik.</div></div><button type="button" class="btn btn-sm btn-danger" data-act="stop">Stop</button></div></div>`;return}
+  if(k.status==='error'){v.innerHTML=`${head}<div class="panel notice"><b>Kit belum jadi.</b><span>${esc(k.error)}</span><div class="foot" style="margin:0"><button type="button" class="btn btn-sm btn-blue" data-act="retry">Coba lagi</button><button type="button" class="btn btn-sm btn-q" data-act="del">Hapus</button></div></div>`;return}
+  v.innerHTML=kitHtml(k);tick();
+}
+const FIGMA_MAKE='https://www.figma.com/make/';
+function landingPrompt(k){
+  const d=k.data||{},i=k.idea,pk=arr(d.packages);
+  const harga=pk.length?pk.map(p=>'- '+(p.name||'Paket')+': '+(p.price||'[Rp…]')+(arr(p.includes).length?' ('+arr(p.includes).join(', ')+')':'')).join('\n'):'- '+(i.price||'[Rp…]');
+  const keunggulan=arr(d.gaps).length?arr(d.gaps).map(g=>'- '+g).join('\n'):'- [keunggulan 1]\n- [keunggulan 2]\n- [keunggulan 3]';
+  return `Buat landing page satu halaman yang sederhana, rapi, dan enak dibaca di HP, dalam Bahasa Indonesia, untuk "${i.name}". Target pembeli: ${i.buyer||'[siapa]'}.
+
+Susun dari atas ke bawah:
+1. Judul masalah (besar, di paling atas): ${i.problem||'[masalah pembeli]'}
+2. Solusi: ${d.subline||i.offer||'[solusi yang kamu tawarkan]'}
+3. Tiga keunggulan, dengan kalimat utama "${d.uvp||d.headline||'[UVP]'}":
+${keunggulan}
+4. Harga:
+${harga}
+5. Tombol besar "Pesan via WhatsApp" yang membuka https://wa.me/[62nomorWA]?text=Halo%2C%20saya%20mau%20pesan
+
+Gaya: bersih, satu warna utama yang cerah, huruf besar dan jelas, satu tempat gambar contoh hasil di bagian atas.
+Jangan menambahkan angka statistik, testimoni, logo klien, atau kontak lain selain nomor WhatsApp di atas.`;
+}
+function researchMarketPrompt(i){
+  return `Lakukan riset dengan mencari di internet, lalu laporkan hasilnya dalam Bahasa Indonesia.
+
+Saya pemula yang ingin menjual "${i.name}" (${TYPE[i.kind]}): ${i.pitch||''}
+Calon pembeli: ${i.buyer||'[siapa]'}. Lokasi saya: [kota atau kecamatan].
+
+1. Ukuran pasar: kira-kira ada berapa calon pembeli seperti ini di [kota atau kecamatan]? Pakai data yang bisa dicek (BPS, pemerintah daerah, asosiasi, berita). Tulis cara menghitungnya langkah demi langkah dan beri rentang terendah–tertinggi, bukan satu angka pasti.
+2. Harga pasaran: 5–10 penjual atau penyedia serupa (marketplace, Instagram, TikTok, Google Maps) beserta harganya.
+3. Tren: apakah minat pada "${i.keyword||i.name}" naik atau turun (misalnya dari Google Trends).
+4. Kesimpulan singkat: berapa pembeli yang realistis saya jangkau dulu dari orang yang sudah kenal saya.
+
+Sertakan link sumber untuk setiap angka. Kalau datanya tidak ada, tulis "tidak ditemukan". Jangan mengarang angka.`;
+}
+function researchCompetitorPrompt(k){
+  const d=k.data||{},i=k.idea;
+  return `Lakukan riset dengan mencari di internet, lalu laporkan hasilnya dalam Bahasa Indonesia.
+
+Saya akan menjual "${i.name}": ${i.pitch||''}
+Calon pembeli: ${i.buyer||'[siapa]'}. Lokasi saya: [kota atau kecamatan].
+
+1. Temukan 5–10 kompetitor atau cara yang sekarang dipakai pembeli ini (penjual di marketplace, akun Instagram atau TikTok, jasa di Google Maps, atau cara gratis yang biasa dipakai). Untuk tiap kompetitor tulis nama, link, harga, dan apa yang ditawarkan.
+2. Baca ulasan, komentar, dan keluhan pembeli mereka. Kutip keluhan yang paling sering muncul beserta link-nya.
+3. Dari keluhan itu, simpulkan 3 celah yang belum diisi kompetitor.
+4. Usulkan 1 kalimat UVP yang membuat penawaran saya lebih praktis, lebih murah, atau lebih cepat dari mereka.
+${arr(d.gaps).length?'\nCelah awal yang perlu dicek benar atau tidaknya:\n'+arr(d.gaps).map(g=>'- '+g).join('\n')+'\n':''}
+Sertakan link sumber. Jangan mengarang kompetitor, harga, atau ulasan; tulis "tidak ditemukan" kalau memang tidak ada.`;
+}
+const RESEARCH_HINT='Tempel di AI yang bisa mencari di internet dengan fitur pencarian web aktif (misalnya Gemini Deep Research). Cek link sumbernya sebelum percaya angkanya.';
+function pitchItems(k){
+  const i=k.idea,n=nums(i),c=cnt(k),e=est(i);
+  const payer=i.user&&String(i.user).trim().toLowerCase()!==String(i.buyer||'').trim().toLowerCase()?`Pengguna: ${i.user}. Yang membayar: ${i.buyer}.`:`Yang membayar: ${i.buyer||'-'}.`;
+  return[
+    ['Masalah & siapa yang membayar','30 dtk',(i.problem?String(i.problem).trim().replace(/[.!?]?$/,'.')+' ':'')+payer],
+    ['Demo versi pertama atau landing page','1 mnt','Tunjukkan langsung di layar, bukan cuma diceritakan.'],
+    ['Angka','1 mnt',n.price?`Harga ${rp(n.price)}, profit ${rp(n.profit)} per unit`+(n.need?`, target ${n.need} pembeli per bulan.`:'.'):e.price?`Harga ${rp(e.price)}`+(e.cost!==null?`, perkiraan untung ${rp(e.price-e.cost)} per pesanan (biaya masih tebakan).`:'.')+' Isi target bulanan di langkah Angka.':'Sebutkan harga dan perkiraan untung per pesanan.'],
+    ['Bukti','1 mnt',`Dari 10 kandidat: ${c.sent} sudah dikirimi pesan, ${c.book} booking, ${c.paid} dibayar.`],
+    ['Rencana 48 jam ke depan','30 dtk',c.todo?`Kirim pesan pra-jual ke ${c.todo} kandidat yang belum dihubungi, sapa lagi yang belum membalas, minta rekomendasi kenalan.`:'Sapa lagi yang belum membalas dan minta rekomendasi kenalan baru.']
+  ];
+}
+function costCheck(k){
+  const i=k.idea,n=nums(i),e=est(i),cost=n.price?n.cost:e.cost;
+  if(cost===null||cost===undefined)return'';
+  const low=arr(k.data&&k.data.packages).filter(p=>{const pr=num(p.priceNum)||num(p.price);return pr&&pr<=cost});
+  return low.length?`<p class="near" style="background:var(--warnbg)"><b>Cek dulu:</b> biaya per pesanan diperkirakan ${rp(cost)}, tapi paket ${low.map(p=>esc(p.name)).join(', ')} tidak lebih mahal dari itu. Naikkan harganya sebelum ditawarkan supaya tidak rugi.</p>`
+    :`<p class="hint">Biaya per pesanan diperkirakan ${rp(cost)}${n.price?'':' (tebakan AI)'}, jadi semua paket masih untung.</p>`;
+}
+const pitchHtml=k=>`<ol class="pitchl">${pitchItems(k).map(([t,du,x],n)=>`<li><span class="pn">${n+1}</span><div><b>${esc(t)}</b><span class="goal">${esc(x)}</span></div><span class="du">${du}</span></li>`).join('')}</ol>`;
+function kitHtml(k){
+  const d=k.data||{},i=k.idea,pk=arr(d.packages),chat=d.chat||{},n=nums(i),c=cnt(k);
+  const sec=(no,title,sub,body)=>`<section class="blk"><div class="blk-h"><span class="n">${no}</span><h2 class="h2s">${title}</h2>${sub?`<p>${sub}</p>`:''}</div>${body}</section>`;
+  const ANG={praktis:'lebih praktis',murah:'lebih murah',cepat:'lebih cepat'};
+  return `<div class="kit-head">
+    <div>
+      <p class="kick">Langkah 5 dari 5 · Uji 48 Jam</p>
+      <div class="idea-top"><span class="tag t-${i.kind}">${TYPE[i.kind]}</span><span class="hint">dari ide #${pad(i.no)} · dibuat ${esc(k.created)}</span></div>
+      <h1 style="margin-top:10px">${esc(i.name)}</h1>
+      <p class="lede">${esc(i.pitch)}</p>
+      <div class="numchips">${n.price?`<span>Harga ${rp(n.price)}</span><span>Profit/unit ${rp(n.profit)}</span>${n.need?`<span>Target ${fmt(n.need)} pembeli/bulan</span>`:''}<button type="button" class="btn btn-sm btn-q" data-goto="4">Ubah angka</button>`:'<button type="button" class="btn btn-sm btn-q" data-goto="4">Hitung angka dulu</button>'}</div>
+      <p class="rule"><b>Target 48 jam:</b> 1 pesanan dibayar <b>atau</b> 3 booking dari kandidatmu. Like dan pujian belum dihitung.</p>
+      <div class="foot" style="margin-top:14px"><button type="button" class="btn btn-blue btn-sm" data-act="dl">Unduh kit (.txt)</button><button type="button" class="btn btn-sm" data-copy="all">Salin semua isi kit</button><button type="button" class="btn btn-sm btn-q" data-act="del">Hapus kit</button></div>
+    </div>
+    <div class="clock">
+      <span class="cl">Sisa waktu uji</span>
+      <div class="t" id="clk">48:00:00</div>
+      <div class="pbar"><i id="clkBar"></i></div>
+      <p class="cn" id="clkNote"></p>
+      <span class="cl">Booking & dibayar</span>
+      <div class="paid" id="paid">${progressHtml(k)}</div>
+      <p class="cn" id="paidNote">${c.paid} dibayar · ${c.book} booking · ${c.sent} dikirim</p>
+      <button type="button" class="btn btn-go" data-act="start">${k.start?'Mulai ulang hitungan':'Mulai 48 jam sekarang'}</button>
+    </div>
+  </div>
+  ${sec(1,'UVP dan celah pasar','Ada kompetitor? Bagus, berarti pasarnya ada. Isi celah yang belum mereka isi.',`${arr(d.gaps).length?`<ul class="gaps">${arr(d.gaps).map((g,x)=>`<li><b>${x+1}</b><span>${esc(g)}</span></li>`).join('')}</ul>`:''}<p class="headline">${esc(d.uvp||d.headline)}</p>${d.angle&&ANG[d.angle]?`<p class="goal">Sudut UVP: <b>${ANG[d.angle]}</b> dari opsi umum.</p>`:''}${d.subline?`<p class="goal">${esc(d.subline)}</p>`:''}${d.guarantee?`<p class="goal"><b>Jaminan:</b> ${esc(d.guarantee)}</p>`:''}<div><button type="button" class="btn btn-sm" data-copy="uvp">Salin UVP</button></div><div class="research"><b>Celah di atas masih tebakan AI.</b> Cek dengan riset kompetitor sungguhan: salin prompt ini, lalu perbarui UVP-mu dari hasilnya.<span class="hint">${esc(RESEARCH_HINT)}</span><div class="foot" style="margin:0"><button type="button" class="btn btn-sm btn-blue" data-copy="rcomp">Salin prompt riset kompetitor</button><a class="btn btn-sm" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Buka Gemini AI ↗</a></div></div>`)}
+  ${sec(2,'Paket dan harga','',`<div class="pkgs">${pk.map(p=>`<div class="pkg"><b>${esc(p.name)}</b><span class="pr">${esc(p.price)}</span><ul>${li(p.includes)}</ul></div>`).join('')}</div>${costCheck(k)}`)}
+  ${sec(3,'MVP: versi pertama','Bikin yang jalan, bukan yang “wah”. Fokus ke 1 masalah, rilis, lalu perbaiki dari masukan.',`<ul class="steps-list">${arr(d.firstVersion).map((s,x)=>`<li><label class="check"><input type="checkbox" data-vi="${x}"${k.done[x]?' checked':''}><span>${esc(s)}</span></label></li>`).join('')}</ul>${arr(d.tools).length?`<p class="hint"><b>Alat:</b> ${arr(d.tools).map(esc).join(' · ')}</p>`:''}`)}
+  ${sec(4,'Landing page di Figma Make','Template prompt di bawah sudah terisi dari idemu. Ganti [62nomorWA] dengan nomor WhatsApp-mu, misalnya 6281234567890.',`<div class="code">${esc(landingPrompt(k))}</div><div class="foot" style="margin:0"><button type="button" class="btn btn-sm btn-blue" data-copy="landing">Salin prompt Figma Make</button><a class="btn btn-sm" href="${FIGMA_MAKE}" target="_blank" rel="noopener noreferrer">Buka Figma Make ↗</a></div><ol class="pts"><li>Tempel prompt di Figma Make, tunggu halamannya jadi.</li><li>Lihat preview, minta revisi lewat chat kalau ada yang kurang pas.</li><li>Cek angka dan klaim buatan AI: hapus statistik, testimoni, atau kontak yang tidak benar.</li><li>Publish, lalu salin link-nya ke pesan pra-jual di bagian 6.</li></ol>`)}
+  ${sec(5,'10 kandidat yang kamu kenal','Tulis nama aslinya, lalu ubah statusnya setiap ada perkembangan. Sulit menemukan 10 orang yang mungkin membeli? Itu tanda untuk menimbang ulang idemu.',`<div class="people">${k.people.map((p,x)=>`<div class="person s${Number(p.status)||0}"><div class="who"><i class="ringdot r-${ringOf(p.ring)}" title="${RING[ringOf(p.ring)]}"></i><span>${esc(p.who)}</span>${p.from?`<small>Kenal dari: ${esc(p.from)}</small>`:''}${p.why?`<small>${esc(p.why)}</small>`:''}</div><input type="text" data-pname="${x}" value="${esc(p.name)}" placeholder="Nama orangnya" aria-label="Nama kandidat ke-${x+1}"><select data-pstatus="${x}" aria-label="Status kandidat ke-${x+1}">${STATUS.map((s,y)=>`<option value="${y}"${(Number(p.status)||0)===y?' selected':''}>${s}</option>`).join('')}</select></div>`).join('')}</div>`)}
+  ${sec(6,'Pesan pra-jual','Satu pesan pendek dan personal untuk tiap kandidat. Ganti [nama] dan sesuaikan dengan gayamu.',`<div class="chat">${CH.map(([key,t,s])=>chat[key]?`<div><div class="bub-h"><b>${t}</b><span>${s}</span><button type="button" class="btn btn-sm" data-copy="chat-${key}">Salin</button></div><div class="bub">${esc(chat[key])}</div></div>`:'').join('')}</div>`)}
+  ${arr(d.objections).length?sec(7,'Kalau mereka ragu','',`<div class="qa">${arr(d.objections).map(o=>`<div><b>“${esc(o&&o.q)}”</b><span>${esc(o&&o.a)}</span></div>`).join('')}</div>`):''}
+  ${d.caption?sec(8,'Status dan caption','Untuk lingkar 3. Tetap utamakan chat langsung ke kandidat.',`<div class="bub">${esc(d.caption)}</div><div><button type="button" class="btn btn-sm" data-copy="caption">Salin caption</button></div>`):''}
+  ${sec(9,'Kerangka pitch 4 menit','Terisi otomatis dari angka dan status kandidatmu.',`<div id="pitchBox">${pitchHtml(k)}</div><div><button type="button" class="btn btn-sm" data-copy="pitch">Salin kerangka pitch</button></div>`)}
+  ${sec(10,'Setelah 48 jam','',`<div class="after"><div><b>Kumpulkan bukti</b><p>${esc(d.proof)}</p></div><div><b>Langkah berikutnya</b><p>${esc(d.next)}</p></div></div>`)}`;
+}
+const H48=48*3600e3;
+function tick(){
+  const k=activeKit(),t=$('clk');if(!k||!t||k.status!=='done')return;
+  const bar=$('clkBar'),note=$('clkNote');
+  if(!k.start){t.textContent='48:00:00';bar.style.width='0%';note.textContent='Mulai saat kamu siap mengirim pesan pertama.';return}
+  const left=k.start+H48-Date.now();
+  if(left<=0){t.textContent='00:00:00';bar.style.width='100%';note.textContent=passed(k)?'Lolos uji 48 jam.':'Waktu habis. Lihat bagian Setelah 48 jam.';return}
+  const s=Math.floor(left/1000);
+  t.textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(pad).join(':');
+  bar.style.width=((1-left/H48)*100).toFixed(1)+'%';
+  note.textContent='Berakhir '+new Date(k.start+H48).toLocaleString('id-ID',{weekday:'long',hour:'2-digit',minute:'2-digit'});
+}
+setInterval(()=>{if(step===5)tick()},1000);
+function kitText(k){
+  const d=k.data||{},i=k.idea,n=nums(i),L=[];
+  L.push('KIT PRA-JUAL 48 JAM · '+i.name,TYPE[i.kind]+' · dibuat '+k.created,'','Target: 1 pesanan dibayar atau 3 booking dalam 48 jam.','');
+  if(n.price)L.push('ANGKA','Harga '+rp(n.price)+' · profit/unit '+rp(n.profit)+(n.need?' · target '+n.need+' pembeli/bulan':''),'');
+  L.push('1. UVP DAN CELAH PASAR',...arr(d.gaps).map((g,x)=>(x+1)+'. '+g),'UVP: '+(d.uvp||d.headline||''));if(d.subline)L.push(d.subline);if(d.guarantee)L.push('Jaminan: '+d.guarantee);
+  L.push('','2. PAKET DAN HARGA',...arr(d.packages).map(p=>'- '+(p.name||'')+' ('+(p.price||'')+'): '+arr(p.includes).join(', ')));
+  L.push('','3. MVP: VERSI PERTAMA',...arr(d.firstVersion).map((s,x)=>(k.done[x]?'[x] ':'[ ] ')+s));if(arr(d.tools).length)L.push('Alat: '+arr(d.tools).join(', '));
+  L.push('','4. PROMPT FIGMA MAKE ('+FIGMA_MAKE+')',landingPrompt(k));
+  L.push('','5. 10 KANDIDAT',...k.people.map((p,x)=>(x+1)+'. '+(p.name||'(nama)')+' | '+p.who+(p.from?' | kenal dari '+p.from:'')+(p.why?' | '+p.why:'')+' | '+STATUS[Number(p.status)||0]));
+  L.push('','6. PESAN PRA-JUAL');CH.forEach(([key,t])=>{if(d.chat&&d.chat[key])L.push(t,d.chat[key],'')});
+  if(arr(d.objections).length){L.push('7. KALAU MEREKA RAGU');arr(d.objections).forEach(o=>L.push('T: '+(o&&o.q||''),'J: '+(o&&o.a||''),''))}
+  if(d.caption)L.push('8. STATUS DAN CAPTION',d.caption,'');
+  L.push('9. KERANGKA PITCH 4 MENIT',...pitchItems(k).map(([t,du,x],n2)=>(n2+1)+'. '+t+' ('+du+'): '+x),'');
+  L.push('10. SETELAH 48 JAM','Bukti: '+(d.proof||''),'Langkah berikutnya: '+(d.next||''),'','Dibuat dengan Bengkel Ide · Krearive');
+  return L.join('\n');
+}
+function refreshPaid(k){
+  const was=!!k.passed;k.passed=passed(k);
+  const c=cnt(k);
+  if($('paid'))$('paid').innerHTML=progressHtml(k);
+  if($('paidNote'))$('paidNote').textContent=c.paid+' dibayar · '+c.book+' booking · '+c.sent+' dikirim';
+  if($('pitchBox'))$('pitchBox').innerHTML=pitchHtml(k);
+  renderTabs();markDone();tick();
+  if(k.passed&&!was)toast('Target tercapai. Ide ini lolos uji 48 jam!');
+}
+const kv=$('kitView');
+kv.addEventListener('input',e=>{
+  const k=activeKit();if(!k)return;const t=e.target;
+  if(t.dataset.pname!==undefined){k.people[Number(t.dataset.pname)].name=t.value;save()}
+});
+kv.addEventListener('change',e=>{
+  const k=activeKit();if(!k)return;const t=e.target;
+  if(t.dataset.pstatus!==undefined){const x=Number(t.dataset.pstatus);k.people[x].status=Number(t.value);t.closest('.person').className='person s'+k.people[x].status;save();refreshPaid(k)}
+  else if(t.dataset.vi!==undefined){k.done[t.dataset.vi]=t.checked;save()}
+});
+kv.addEventListener('click',e=>{
+  const k=activeKit();if(!k)return;
+  const c=e.target.closest('[data-copy]');
+  if(c){const d=k.data||{},key=c.dataset.copy;
+    const text=key==='all'?kitText(k):key==='uvp'?[d.uvp||d.headline,d.subline].filter(Boolean).join('\n'):key==='caption'?d.caption:key==='landing'?landingPrompt(k):key==='rcomp'?researchCompetitorPrompt(k):key==='pitch'?pitchItems(k).map(([t,du,x],n)=>(n+1)+'. '+t+' ('+du+'): '+x).join('\n'):key.startsWith('chat-')?(d.chat||{})[key.slice(5)]:'';
+    copy(String(text||''),'Disalin');return}
+  const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
+  if(act==='start'){
+    if(k.start&&!a.dataset.sure){a.dataset.sure='1';a.textContent='Klik lagi untuk mulai ulang';return}
+    k.start=Date.now();save();a.textContent='Mulai ulang hitungan';delete a.dataset.sure;tick();toast('Hitung mundur 48 jam dimulai. Kirim pesan pertamamu sekarang.')}
+  else if(act==='stop'){if(ctl)ctl.abort()}
+  else if(act==='retry'){const idea=k.idea;S.kits=S.kits.filter(x=>x.id!==k.id);genKit(idea)}
+  else if(act==='del'){
+    if(!a.dataset.sure){a.dataset.sure='1';a.textContent='Klik lagi untuk hapus';a.classList.add('btn-danger');return}
+    S.kits=S.kits.filter(x=>x.id!==k.id);S.active=S.kits[0]?S.kits[0].id:null;save();renderKits();markDone();toast('Kit dihapus')}
+  else if(act==='dl'){
+    downloadBlob('kit-pra-jual-'+slug(k.idea.name)+'.txt',kitText(k),'text/plain;charset=utf-8');
+  }
+});
+$('kitTabs').addEventListener('click',e=>{const b=e.target.closest('[data-kit]');if(b){S.active=b.dataset.kit;save();renderKits()}});
+
+/* ---------- backup ---------- */
+const APP='Krearive Bengkel Ide';
+$('bkBtn').onclick=()=>{
+  if(busy){toast('Tunggu proses yang sedang berjalan selesai');return}
+  readForm();
+  const json=JSON.stringify({app:APP,v:1,saved:new Date().toISOString(),data:S});
+  openModal(`<div><h2 id="mTitle">Cadangan data</h2><p class="goal" style="margin-top:6px">Isian, ide, angka, dan kit tersimpan di browser ini saja. Simpan kode cadangan kalau kamu mau pindah perangkat atau memakai komputer bersama.</p></div>
+    <div class="foot" style="margin:0"><button type="button" class="btn btn-blue" id="bkCopy" data-autofocus>Salin kode cadangan</button><button type="button" class="btn" id="bkDl">Unduh file .json</button></div>
+    <div class="fld"><label for="bkIn">Pulihkan dari kode cadangan</label><textarea id="bkIn" rows="5" placeholder='Tempel kode yang diawali {"app":"Krearive Bengkel Ide"'></textarea><p class="hint" id="bkErr" hidden></p></div>
+    <div class="foot" style="margin:0"><span class="sp"></span><button type="button" class="btn" id="mClose">Tutup</button><button type="button" class="btn btn-go" id="bkGo">Pulihkan</button></div>`);
+  $('mClose').onclick=closeModal;
+  $('bkCopy').onclick=()=>copy(json,'Kode cadangan disalin. Simpan di catatan atau chat ke diri sendiri.');
+  $('bkDl').onclick=()=>downloadBlob('bengkel-ide-cadangan.json',json,'application/json;charset=utf-8');
+  $('bkGo').onclick=()=>{
+    const er=$('bkErr');let d;
+    try{d=JSON.parse($('bkIn').value.trim())}catch{er.hidden=false;er.textContent='Kode tidak terbaca. Pastikan tersalin lengkap dari { sampai }.';return}
+    if(!d||d.app!==APP||!d.data){er.hidden=false;er.textContent='Ini bukan kode cadangan Bengkel Ide.';return}
+    S=normalize(d.data);store.set(S);writeForm();markDone();closeModal();toast('Data dipulihkan');go(S.ideas.length?3:1);
+  };
+};
+
+/* ---------- start ---------- */
+writeForm();markDone();
+go(S.ideas.length?3:1);
+}
+</script>
+</body>
+</html>

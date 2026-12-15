@@ -1,0 +1,6 @@
+{
+  "name": "Bengkel Ide · Krearive",
+  "description": "Ubah keahlian dan keresahan di sekitarmu menjadi 10 ide usaha, hitungan model bisnis 1 menit, dan kit uji pra-jual 48 jam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
